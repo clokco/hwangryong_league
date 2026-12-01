@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>국립군산대학교 경영학부 · 황룡 모의투자 리그</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ksnu: { blue: '#004B93', orange: '#F37321' },
+          up: '#E11D48',
+          down: '#2563EB'
+        },
+        fontSize: {
+          xs:   ['0.8125rem', { lineHeight: '1.2rem' }],
+          sm:   ['0.9375rem', { lineHeight: '1.45rem' }],
+          base: ['1.0625rem', { lineHeight: '1.65rem' }],
+          lg:   ['1.1875rem', { lineHeight: '1.75rem' }],
+          xl:   ['1.375rem',  { lineHeight: '1.9rem' }],
+          '2xl': ['1.625rem', { lineHeight: '2.1rem' }],
+          '3xl': ['2rem',     { lineHeight: '2.4rem' }]
+        },
+        fontFamily: {
+          sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', '"Apple SD Gothic Neo"', '"Malgun Gothic"', 'sans-serif']
+        }
+      }
+    }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+  html, body { background: #F4F5F7; }
+  body { font-variant-numeric: tabular-nums; color: #111827; line-height: 1.6; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .card { background: #fff; border: 1px solid #D9DFE7; border-radius: 2px; }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type=number] { -moz-appearance: textfield; }
+  .tab-btn { position: relative; color: #4B5563; border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
+  .tab-btn:hover { color: #004B93; }
+  .tab-btn.active { color: #004B93; font-weight: 700; border-bottom-color: #004B93; }
+  .ticker-track { display: inline-flex; white-space: nowrap; animation: ticker 55s linear infinite; }
+  .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .stock-card { transition: border-color .15s, background-color .15s; cursor: pointer; position: relative; }
+  .stock-card:hover { border-color: #9AA5B4; }
+  .stock-card.selected { border-color: #004B93; box-shadow: inset 3px 0 0 #004B93; }
+  .toast-in { animation: toastIn .2s ease-out; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeIn .2s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  button { transition: background-color .15s, color .15s, border-color .15s, opacity .15s, filter .15s; }
+  .scroll-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: #CBD2DB; border-radius: 0; }
+</style>
+</head>
+
+<body class="font-sans min-h-screen">
+
+<!-- ============ HEADER ============ -->
+<header class="bg-white border-b border-[#D9DFE7]">
+  <div class="h-1" style="background:linear-gradient(90deg,#004B93 0%,#F37321 100%)"></div>
+  <div class="max-w-7xl mx-auto px-3 sm:px-4 h-14 flex items-center gap-1.5 sm:gap-6">
+    <!-- logo + brand -->
+    <div class="flex items-center gap-2 min-w-0 shrink">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-label="군산대학교 모티프 로고" class="shrink-0">
+        <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="2" fill="#fff" stroke="#D9DFE7" stroke-width="1.5"/>
+        <!-- sun -->
+        <path d="M13 22a7 7 0 0 1 14 0z" fill="#F37321"/>
+        <g stroke="#F37321" stroke-width="1.6" stroke-linecap="round">
+          <line x1="20" y1="12" x2="20" y2="9"/>
+          <line x1="25" y1="13.3" x2="26.5" y2="10.7"/>
+          <line x1="15" y1="13.3" x2="13.5" y2="10.7"/>
+          <line x1="28.7" y1="17" x2="31.3" y2="15.5"/>
+          <line x1="11.3" y1="17" x2="8.7" y2="15.5"/>
+        </g>
+        <!-- horizon -->
+        <line x1="5" y1="22" x2="35" y2="22" stroke="#004B93" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- bridge -->
+        <g stroke="#004B93" stroke-linecap="round" fill="none">
+          <line x1="5" y1="31" x2="35" y2="31" stroke-width="1.8"/>
+          <line x1="12" y1="24.5" x2="12" y2="31" stroke-width="1.8"/>
+          <line x1="28" y1="24.5" x2="28" y2="31" stroke-width="1.8"/>
+          <path d="M5 31C9 27 11 25.5 12 25.5Q20 33.5 28 25.5C29 25.5 31 27 35 31" stroke-width="1.3"/>
+          <line x1="16" y1="28.3" x2="16" y2="31" stroke-width="1"/>
+          <line x1="20" y1="29.5" x2="20" y2="31" stroke-width="1"/>
+          <line x1="24" y1="28.3" x2="24" y2="31" stroke-width="1"/>
+        </g>
+        <line x1="12" y1="35" x2="28" y2="35" stroke="#004B93" stroke-opacity=".25" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <div id="headerTitle" class="text-[13px] sm:text-base font-extrabold text-[#111827] truncate whitespace-nowrap"></div>
+    </div>
+
+    <!-- tabs -->
+    <nav class="self-stretch flex-1 sm:flex-none flex items-stretch justify-center sm:justify-start gap-0 sm:gap-1 sm:ml-2" role="tablist">
+      <button class="tab-btn active h-full px-2 sm:px-4 text-[14px] sm:text-sm whitespace-nowrap" data-tab="trade">투자</button>
+      <button class="tab-btn h-full px-2 sm:px-4 text-[14px] sm:text-sm whitespace-nowrap" data-tab="report">기업</button>
+      <button class="tab-btn h-full px-2 sm:px-4 text-[14px] sm:text-sm whitespace-nowrap" data-tab="hall">랭킹</button>
+    </nav>
+
+    <!-- right controls -->
+    <div class="sm:ml-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <span id="roundBadge" class="tnum text-[14px] sm:text-sm font-bold text-[#111827] px-0.5 sm:px-2"></span>
+      <button id="btnMute" class="w-8 h-8 sm:w-9 sm:h-9 rounded-sm border border-[#D9DFE7] bg-white hover:bg-[#F4F5F7] flex items-center justify-center text-[#4B5563]" title="효과음 음소거" aria-label="효과음 음소거"></button>
+      <button data-action="reset" class="w-8 h-8 sm:w-9 sm:h-9 rounded-sm border border-[#D9DFE7] bg-white hover:bg-[#F4F5F7] flex items-center justify-center text-[#4B5563]" title="초기화" aria-label="초기화"><i data-lucide="rotate-ccw" class="w-4 h-4"></i></button>
+    </div>
+  </div>
+
+  <!-- ticker tape -->
+  <div class="ticker-wrap border-t border-[#E8ECF1] bg-[#FBFCFD] overflow-hidden">
+    <div id="tickerTape" class="py-1.5 text-[14px]"></div>
+  </div>
+</header>
+
+<!-- toasts -->
+<div id="toastBox" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 w-[min(92vw,340px)] pointer-events-none"></div>
+
+<main class="max-w-7xl mx-auto px-4 py-5">
+
+  <!-- ============ TAB 1 : TRADE ============ -->
+  <section id="tab-trade" class="space-y-5">
+
+    <!-- summary cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="summaryCards"></div>
+
+    <!-- briefing -->
+    <div id="briefing" class="card overflow-hidden" style="border-left:4px solid #F37321"></div>
+
+    <!-- main 2 col -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="font-bold text-[#111827]">투자 종목</h2>
+          <span id="listHint" class="text-xs text-[#6B7280]">종목을 눌러 상세 확인</span>
+        </div>
+        <div id="stockList" class="space-y-3"></div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-4">
+        <div class="card p-5">
+          <div id="detailHead"></div>
+          <div class="relative h-64 mt-4">
+            <canvas id="priceChart"></canvas>
+            <div id="chartFallback" class="hidden absolute inset-0 items-center justify-center text-sm text-[#6B7280]">차트 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</div>
+          </div>
+          <div class="mt-1 text-xs text-[#6B7280] flex items-center gap-3">
+            <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 bg-ksnu-blue"></span>종가</span>
+            <span class="flex items-center gap-1"><span class="inline-block w-3 h-0.5 bg-ksnu-orange" style="border-top:1px dashed #F37321;background:none"></span>내 평균 단가</span>
+            <span class="ml-auto">2025 Q1~Q4는 개장 전 과거 추이</span>
+          </div>
+
+          <!-- order bar -->
+          <div class="mt-5 pt-5 border-t border-[#D9DFE7]">
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center rounded-sm border border-[#D9DFE7] bg-white overflow-hidden">
+                <button id="qtyMinus" class="w-10 h-10 flex items-center justify-center hover:bg-[#F4F5F7] text-[#4B5563]" aria-label="수량 감소"><i data-lucide="minus" class="w-4 h-4"></i></button>
+                <input id="qtyInput" type="number" min="1" value="1" class="w-20 h-10 text-center font-bold text-[#111827] outline-none border-x border-[#D9DFE7]">
+                <button id="qtyPlus" class="w-10 h-10 flex items-center justify-center hover:bg-[#F4F5F7] text-[#4B5563]" aria-label="수량 증가"><i data-lucide="plus" class="w-4 h-4"></i></button>
+              </div>
+              <div class="flex gap-1.5">
+                <button class="quick-qty h-10 px-3 rounded-sm border border-[#D9DFE7] bg-white text-sm font-semibold text-[#4B5563] hover:bg-[#F4F5F7]" data-q="1">1주</button>
+                <button class="quick-qty h-10 px-3 rounded-sm border border-[#D9DFE7] bg-white text-sm font-semibold text-[#4B5563] hover:bg-[#F4F5F7]" data-q="5">5주</button>
+                <button class="quick-qty h-10 px-3 rounded-sm border border-[#D9DFE7] bg-white text-sm font-semibold text-[#4B5563] hover:bg-[#F4F5F7]" data-q="10">10주</button>
+                <button class="quick-qty h-10 px-3 rounded-sm border border-[#004B93] bg-white text-sm font-semibold text-ksnu-blue hover:bg-[#004B93] hover:text-white" data-q="max">최대</button>
+              </div>
+              <div class="ml-auto text-right">
+                <div class="text-xs text-[#6B7280]">예상 주문 금액</div>
+                <div id="orderTotal" class="text-lg font-extrabold tnum"></div>
+              </div>
+            </div>
+            <div id="orderInfo" class="mt-2 text-xs text-[#4B5563]"></div>
+            <div class="grid grid-cols-2 gap-3 mt-3">
+              <button id="btnBuy" class="h-12 rounded-sm bg-up text-white font-bold text-base hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed" data-action="buy">매수하기</button>
+              <button id="btnSell" class="h-12 rounded-sm bg-down text-white font-bold text-base hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed" data-action="sell">매도하기</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold">내 보유 포트폴리오</h3>
+            <span id="pfSummary" class="text-xs text-[#6B7280]"></span>
+          </div>
+          <div id="portfolio" class="overflow-x-auto scroll-thin"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2 : REPORT ============ -->
+  <section id="tab-report" class="hidden">
+    <div class="mb-4 px-1">
+      <h2 class="text-xl font-extrabold">기업 리포트</h2>
+      <p class="text-sm text-[#4B5563] mt-1">투자 전에 기업의 사업 모델과 변동성을 먼저 확인해 보세요. 변동성이 클수록 수익 기회도, 손실 위험도 커져요.</p>
+    </div>
+    <div id="reportGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- ============ TAB 3 : HALL ============ -->
+  <section id="tab-hall" class="hidden">
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-4 px-1">
+      <div>
+        <h2 class="text-xl font-extrabold flex items-center gap-2"><i data-lucide="trophy" class="w-5 h-5 text-ksnu-orange"></i>황룡 명예의 전당</h2>
+        <p class="text-sm text-[#4B5563] mt-1">이 기기에서 완주한 참가자들의 최종 자산 순위예요.</p>
+      </div>
+      <button data-action="clearRanking" class="h-9 px-3 rounded-sm border border-[#D9DFE7] bg-white hover:bg-[#F4F5F7] text-sm text-[#4B5563] flex items-center gap-1.5"><i data-lucide="trash-2" class="w-4 h-4"></i>기록 초기화</button>
+    </div>
+    <div id="hallNotice"></div>
+    <div class="card overflow-hidden"><div id="hallTable" class="overflow-x-auto scroll-thin"></div></div>
+  </section>
+</main>
+
+<footer class="max-w-7xl mx-auto px-4 pb-8 pt-2 text-center text-xs text-[#6B7280]" id="footerNote"></footer>
+
+<!-- ============ MODAL ROOT ============ -->
+<div id="modalRoot" class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4"></div>
+
+<script>
+/* =====================================================================
+   CONFIG : 문구와 수치를 이곳에서 쉽게 수정하세요.
+   ===================================================================== */
+const CONFIG = {
+  university: '국립군산대학교',
+  department: '경영학부',
+  league: '황룡 모의투자 리그',
+  brandName: '군산대 경영학부',   // 헤더 좌측 로고 옆 표시 문구
+  initialCash: 10000000,        // 초기 자본 (원)
+  totalRounds: 10,              // 총 라운드 수
+  startYear: 2026,              // 시작 연도
+  startQuarter: 1,              // 시작 분기
+  historyYear: 2025,            // 개장 전 과거 추이 연도
+  initialMarketIndex: 50,       // 시장 경기 지수 기준값 (0~100) · 개장 전 4분기 흐름에 따라 시작값이 달라져요
+
+  /* ===== 시뮬레이션 엔진 설정 (매 판 랜덤) ===== */
+  // 투자 성향별 분기 손익률 범위(%) : 매 분기 이 범위 안에서 무작위로 결정
+  volatility: {
+    stable:   { label: '안정형', minRate: -8,  maxRate: 11 },   // 서해그린에너지, 캠퍼스피플HR
+    balanced: { label: '균형형', minRate: -13, maxRate: 16 },   // 새만금스마트물류, 군산로컬브랜드
+    growth:   { label: '성장형', minRate: -18, maxRate: 24 }    // 황룡자산운용, 호남데이터랩 (고변동)
+  },
+  // 분기 시작 시 추첨하는 시장 국면 : 범위(%)의 값이 전 종목에 공통으로 더해져요 (weight = 출현 가중치)
+  marketRegimes: [
+    { id: 'bull', label: '강세', desc: '강세 분위기', min: 2,  max: 5,  weight: 30 },
+    { id: 'flat', label: '보합', desc: '보합권 분위기', min: -2, max: 2,  weight: 40 },
+    { id: 'bear', label: '약세', desc: '약세 분위기', min: -5, max: -2, weight: 30 }
+  ],
+  // 돌발 변수 : 분기마다 chance 확률로 무작위 1개 종목에 호재/악재 추가 (%)
+  shock: { chance: 0.2, goodProbability: 0.5, goodMin: 8, goodMax: 15, badMin: -14, badMax: -7 },
+  // 애널리스트 전망이 다음 분기 방향을 맞힐 확률
+  analyst: { accuracy: 0.6 },
+  // 쏠림·반전 시장 : 분기마다 chance 확률로 6개 종목 전망이 모두 한쪽으로 쏠림 (게임당 maxPerGame회까지)
+  //  - reverseProb 확률로 전망과 정반대 결과(반전), 나머지는 전망 방향대로 움직임
+  //  - 과열 반전(전 종목 긍정 → 하락) / 공포 반전(전 종목 부정 → 반등) 범위(%)
+  herd: {
+    chance: 0.2,
+    reverseProb: 0.7,
+    maxPerGame: 2,
+    hintProb: 1.0,          // 쏠림 분기 직전 브리핑에 '쏠림 주의' 힌트를 보여줄 확률 (1.0 = 항상)
+    overheatDrop:  { min: -16, max: -5 },
+    panicRebound:  { min: 6,   max: 18 }
+  },
+  // 시장 경기 지수 변동 = 시장 국면 × regimeWeight + 전 종목 평균 수익률 × breadthWeight ± noise
+  marketIndex: { regimeWeight: 2.0, breadthWeight: 0.5, noise: 1.0 },
+  priceFloor: 10000,            // 최소 주가 하한선 (원)
+  priceUnit: 100,               // 주가 반올림 단위 (원)
+
+  maxRankEntries: 50,           // 명예의 전당 최대 저장 수
+  storageKey: 'ksnu-hwangryong-league-v1',
+  nickMaxLength: 12,
+  // ----- 결산 모달 : 부스 행사 안내 & 학부 홍보 (행사에 맞게 자유롭게 수정하세요) -----
+  BOOTH_EVENT_MSG: '🎁 결산 화면을 홍보부스 스태프에게 보여주시면 경영학부 기념품을 드려요! (수량 소진 시 종료)',
+  // 투자 성향별 추천 직무 (키: growth / balanced / defensive / contrarian / watch)
+  careers: {
+    growth:     { jobs: ['신사업 기획', '브랜드 마케터', '벤처투자(VC)'],
+                  why: '새로운 기회를 먼저 알아보고 변동을 감수하는 성향이라, 새로운 사업과 브랜드를 만들어 가는 직무와 잘 어울려요.' },
+    balanced:   { jobs: ['경영전략 기획', '자산운용·PB', '재무관리'],
+                  why: '자원을 나누어 균형 있게 배분하는 성향이라, 전체 그림을 보고 계획을 세우는 직무와 잘 어울려요.' },
+    defensive:  { jobs: ['리스크 관리(RM)', '재무·회계', '공기업 경영직'],
+                  why: '위험을 먼저 따져 보고 자산을 지키는 성향이라, 안정성과 정확성이 중요한 직무와 잘 어울려요.' },
+    contrarian: { jobs: ['데이터 분석가', '리서치 애널리스트', '경영 컨설턴트'],
+                  why: '분위기에 휩쓸리지 않고 근거를 따지는 성향이라, 숫자와 데이터를 다루는 직무와 잘 어울려요.' },
+    watch:      { jobs: ['재무 심사', '경영지원·운영', '인사관리(HR)'],
+                  why: '서두르지 않고 충분히 살펴본 뒤 판단하는 성향이라, 꼼꼼함과 신중함이 중요한 직무와 잘 어울려요.' }
+  },
+  careerNote: '군산대 경영학부에서 준비할 수 있는 대표 진로입니다.',
+  footerNote: '본 게임은 교육·홍보 목적의 모의투자이며 실제 투자 수익과 무관합니다. 종목과 기업은 모두 가상입니다.',
+  // 수익률(%) 기준 등급 (위에서부터 판정)
+  grades: [
+    { min: 60, name: '황룡 그랜드마스터', color: '#F37321', bg: '#FFF3EA', msg: '시장 흐름을 꿰뚫어 본 최고 수준의 투자자예요!' },
+    { min: 30, name: '골든 애널리스트',   color: '#B7791F', bg: '#FFF8E6', msg: '위험을 관리하며 수익을 쌓아 가는 안목이 돋보였어요.' },
+    { min: 10, name: '스마트 투자자',     color: '#004B93', bg: '#EEF4FB', msg: '변동 장세 속에서도 안정적으로 완주했어요.' },
+    { min: -Infinity, name: '새내기 황룡 투자자', color: '#4B5563', bg: '#F4F5F7', msg: '수업료를 낸 셈! 다시 도전하면 더 잘할 수 있어요.' }
+  ]
+};
+CONFIG.title = CONFIG.university + ' ' + CONFIG.department + ' · ' + CONFIG.league;
+
+/* =====================================================================
+   DATA
+   ===================================================================== */
+const VOL = {
+  stable:   Object.assign({ level: 1, cls: 'border border-[#D9DFE7] text-[#4B5563]' }, CONFIG.volatility.stable),
+  balanced: Object.assign({ level: 2, cls: 'border border-[#004B93]/40 text-ksnu-blue' }, CONFIG.volatility.balanced),
+  growth:   Object.assign({ level: 3, cls: 'border border-ksnu-orange/50 text-ksnu-orange' }, CONFIG.volatility.growth)
+};
+const fmtRange = v => (v.minRate > 0 ? '+' : '') + v.minRate + '% ~ ' + (v.maxRate > 0 ? '+' : '') + v.maxRate + '%';
+
+const STOCKS = [
+  {
+    ticker: 'HLAM', name: '황룡자산운용', sector: '금융·자산운용', base: 120000, vol: 'growth',
+    short: '금리·시장 유동성에 민감한 종합 금융사',
+    biz: '지역 기관과 개인 고객의 자산을 운용하며 운용 보수와 투자 수익으로 이익을 내는 종합 금융사예요.',
+    points: ['기준금리 인하로 유동성이 늘면 운용자산이 함께 커지는 구조', '벤처·지역 펀드 조성 소식에 직접 수혜', '경기 둔화기에는 운용 수익과 수수료가 동시에 줄 수 있음'],
+    risk: '금리 반등, 금융시장 급락',
+    good: ["대형 연기금 위탁 운용 계약 체결","벤처 펀드 운용사로 선정"],
+    bad: ["일부 펀드에서 대규모 환매 요청","운용 손실 우려 확산"],
+    upWhy: ["맡겨진 자금이 늘고 투자 성과가 좋아질 것이란 기대가 커졌어요.","금융시장 분위기가 좋아져 운용 수익이 늘 것이란 전망이 나왔어요."],
+    downWhy: ["맡긴 돈을 찾아가는 고객이 늘 수 있다는 걱정이 커졌어요.","투자 수익이 줄 수 있다는 우려가 번졌어요."]
+  },
+  {
+    ticker: 'GSLB', name: '군산로컬브랜드', sector: '소비재·관광 F&B', base: 82000, vol: 'balanced',
+    short: '군산 근대문화와 미식 브랜드를 전국으로 확장',
+    biz: '군산의 근대문화와 미식 콘텐츠를 상품화해 오프라인 매장과 온라인 커머스로 전국에 판매하는 기업이에요.',
+    points: ['관광객이 늘면 매장·기념품 매출이 곧바로 증가', '브랜드 IP를 활용한 온라인 커머스 확장 여력', '원재료 가격과 환율 부담에는 이익률이 민감'],
+    risk: '소비 위축, 원재료 가격 상승',
+    good: ["군산 시간여행축제 관광객 급증","방송 노출 뒤 온라인 주문 폭주"],
+    bad: ["원재료 가격 급등으로 마진 부담","주력 매장 임대료 인상 논란"],
+    upWhy: ["찾는 관광객과 온라인 주문이 늘 것이란 기대가 커졌어요.","군산 먹거리 브랜드의 인기가 커졌다는 평가가 나왔어요."],
+    downWhy: ["재료값 상승과 소비 위축으로 이익이 줄 수 있다는 걱정이 커졌어요.","방문객이 줄 수 있다는 우려가 번졌어요."]
+  },
+  {
+    ticker: 'SMGL', name: '새만금스마트물류', sector: '항만물류·이차전지', base: 96000, vol: 'balanced',
+    short: '군산항과 새만금 산단을 잇는 복합물류·공급망 기업',
+    biz: '군산항과 새만금 산업단지를 연결해 이차전지 소재·부품의 보관, 운송, 공급망 관리를 맡는 복합물류 기업이에요.',
+    points: ['이차전지 특화단지 입주가 늘수록 물동량이 증가', '스마트 항만 자동화로 처리 효율과 마진 개선', '글로벌 교역 감소와 물류비·환율 변동에 민감'],
+    risk: '글로벌 교역 둔화, 원자재·운임 급등',
+    good: ["새만금 이차전지 특화단지 대규모 수주","스마트 항만 자동화 사업자 선정"],
+    bad: ["운임·환율 급등에 수익성 우려","핵심 고객사 물동량 축소 통보"],
+    upWhy: ["항구로 오가는 물건이 늘어 일감이 많아질 것이란 기대가 커졌어요.","물류 효율이 좋아져 이익이 늘 것이란 전망이 나왔어요."],
+    downWhy: ["운송비와 환율 부담으로 이익이 줄 수 있다는 걱정이 커졌어요.","물건이 덜 오갈 수 있다는 우려가 번졌어요."]
+  },
+  {
+    ticker: 'SHGE', name: '서해그린에너지', sector: '신재생에너지', base: 74000, vol: 'stable',
+    short: '서해안 해상풍력·태양광 기반의 안정적 방어주',
+    biz: '서해안 해상풍력과 태양광 발전소를 운영하며 장기 전력 판매 계약으로 꾸준한 현금흐름을 만드는 기업이에요.',
+    points: ['장기 계약 기반이라 경기와 무관하게 매출이 안정적', '해상풍력 투자 협약은 중장기 성장 모멘텀', '경기 둔화기에 상대적으로 덜 하락하는 방어주 성격'],
+    risk: '초기 설비 투자 부담, 정책 변화',
+    good: ["서해안 해상풍력 투자 협약 체결","장기 전력 구매 계약 확대"],
+    bad: ["풍력 단지 인허가 지연","설비 점검으로 발전량 감소"],
+    upWhy: ["꾸준한 전기 판매 수입이 믿음직하다는 평가가 이어졌어요.","친환경 발전 사업이 더 커질 것이란 기대가 나왔어요."],
+    downWhy: ["발전소 설치·운영 비용 부담이 커질 수 있다는 걱정이 나왔어요.","사업 속도가 늦어질 수 있다는 우려가 번졌어요."]
+  },
+  {
+    ticker: 'CPHR', name: '캠퍼스피플HR', sector: '채용·인사 플랫폼', base: 62000, vol: 'stable',
+    short: '기업 맞춤형 인재 매칭 및 조직 솔루션 기업',
+    biz: '대학과 기업을 연결하는 채용 플랫폼과 조직 진단·인사 관리 솔루션을 구독형으로 제공하는 기업이에요.',
+    points: ['근무 방식이 바뀔수록 인사·조직 솔루션 수요 증가', '채용 시장이 살아나면 플랫폼 이용료가 함께 증가', '경기 둔화 시 기업의 채용 축소가 곧바로 실적에 반영'],
+    risk: '채용 시장 위축, 플랫폼 경쟁 심화',
+    good: ["대기업 채용 플랫폼 독점 계약 체결","유연근무 확산에 인사 솔루션 문의 급증"],
+    bad: ["주요 고객사 채용 동결 발표","경쟁 플랫폼 무료 서비스 출시"],
+    upWhy: ["기업들의 사람 뽑기와 조직 관리 수요가 늘 것이란 기대가 커졌어요.","서비스를 쓰는 기업이 늘고 있다는 소식이 좋은 반응을 얻었어요."],
+    downWhy: ["기업들이 채용을 줄일 수 있다는 걱정이 커졌어요.","경쟁 서비스가 늘어난다는 우려가 번졌어요."]
+  },
+  {
+    ticker: 'HNDL', name: '호남데이터랩', sector: '데이터·IT 솔루션', base: 135000, vol: 'growth',
+    short: '기업 의사결정을 지원하는 고성장 데이터 분석 기업',
+    biz: '기업의 데이터를 분석해 수요 예측, 고객 분석, 경영 의사결정 대시보드를 제공하는 데이터 솔루션 기업이에요.',
+    points: ['기업의 디지털 전환 투자가 늘수록 계약 규모 확대', '저금리 국면에서 성장주 프리미엄이 커지는 경향', '경기 둔화로 IT 예산이 줄면 주가 변동폭이 큼'],
+    risk: '금리 상승, IT 예산 축소',
+    good: ["기업 디지털 전환 대형 프로젝트 수주","공공 데이터 분석 사업 낙찰"],
+    bad: ["주요 고객 계약 해지 소식","정보 보안 점검 이슈 부각"],
+    upWhy: ["데이터로 경영하려는 기업이 늘어 일감이 많아질 것이란 기대가 커졌어요.","성장 가능성을 높게 보는 투자자가 늘었어요."],
+    downWhy: ["기업들이 IT 예산을 줄일 수 있다는 걱정이 커졌어요.","성장 기대가 낮아지며 팔려는 사람이 늘었어요."]
+  }
+];
+
+/* =====================================================================
+   UTILS
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const fmtWon = n => '₩' + Math.round(n).toLocaleString('ko-KR');
+const fmtNum = n => Math.round(n).toLocaleString('ko-KR');
+const sign = n => (n > 0 ? '+' : n < 0 ? '-' : '');
+const fmtPct = (n, d = 2) => sign(n) + Math.abs(n).toFixed(d) + '%';
+const fmtWonSigned = n => sign(n) + '₩' + Math.abs(Math.round(n)).toLocaleString('ko-KR');
+const colorCls = n => (n > 0 ? 'text-up' : n < 0 ? 'text-down' : 'text-[#4B5563]');
+const arrow = n => (n > 0 ? '▲' : n < 0 ? '▼' : '–');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const roundPrice = p => Math.max(CONFIG.priceFloor, Math.round(p / CONFIG.priceUnit) * CONFIG.priceUnit);
+const rand = (a, b) => a + Math.random() * (b - a);
+function gauss() {
+  let u = 0, v = 0;
+  while (u === 0) u = Math.random();
+  while (v === 0) v = Math.random();
+  return clamp(Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v), -2, 2);
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function quarterLabel(idx) { // idx: 0-based round index
+  const t = (CONFIG.startQuarter - 1) + idx;
+  return (CONFIG.startYear + Math.floor(t / 4)) + ' Q' + (t % 4 + 1);
+}
+function refreshIcons() { try { if (window.lucide) lucide.createIcons(); } catch (e) {} }
+const stockOf = t => STOCKS.find(s => s.ticker === t);
+
+/* =====================================================================
+   STORAGE (localStorage with try/catch)
+   ===================================================================== */
+const Store = {
+  mem: [], ok: true,
+  load() {
+    try {
+      const raw = localStorage.getItem(CONFIG.storageKey);
+      const list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { this.ok = false; return this.mem; }
+  },
+  save(list) {
+    this.mem = list;
+    try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(list)); }
+    catch (e) { this.ok = false; }
+  },
+  clear() {
+    this.mem = [];
+    try { localStorage.removeItem(CONFIG.storageKey); } catch (e) { this.ok = false; }
+  }
+};
+
+/* =====================================================================
+   SOUND (Web Audio API)
+   ===================================================================== */
+let actx = null, muted = false;
+function ensureAudio() {
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx && actx.state === 'suspended') actx.resume();
+  } catch (e) { actx = null; }
+}
+function tone(freq, t0, dur, type = 'sine', vol = 0.05) {
+  const t = actx.currentTime + t0;
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(actx.destination);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+const SFX = {
+  buy()     { tone(523, 0, .12, 'triangle', .06); tone(784, .09, .18, 'triangle', .06); },
+  sell()    { tone(659, 0, .12, 'triangle', .06); tone(440, .09, .2, 'triangle', .06); },
+  error()   { tone(196, 0, .16, 'sine', .06); },
+  quarter() { tone(523, 0, .35, 'sine', .05); tone(659, .12, .35, 'sine', .05); tone(784, .24, .5, 'sine', .05); },
+  finish()  { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .14, .5, 'sine', .06)); tone(1319, .6, .9, 'sine', .05); }
+};
+function play(name) {
+  if (muted) return;
+  ensureAudio();
+  if (!actx) return;
+  try { SFX[name](); } catch (e) {}
+}
+document.addEventListener('pointerdown', ensureAudio, { once: true });
+
+/* =====================================================================
+   TOAST
+   ===================================================================== */
+function toast(msg, type = 'info') {
+  const box = $('#toastBox');
+  const conf = {
+    info:    { c: '#004B93', icon: 'info' },
+    success: { c: '#16A34A', icon: 'check-circle-2' },
+    error:   { c: '#E11D48', icon: 'alert-circle' },
+    buy:     { c: '#E11D48', icon: 'arrow-up-circle' },
+    sell:    { c: '#2563EB', icon: 'arrow-down-circle' },
+    event:   { c: '#F37321', icon: 'newspaper' }
+  }[type] || { c: '#004B93', icon: 'info' };
+  const el = document.createElement('div');
+  el.className = 'toast-in pointer-events-auto bg-white border border-[#D9DFE7] rounded-sm px-4 py-3 flex items-start gap-3 text-sm transition-opacity duration-300';
+  el.style.borderLeft = '4px solid ' + conf.c;
+  el.innerHTML = '<i data-lucide="' + conf.icon + '" class="w-4 h-4 mt-0.5 shrink-0" style="color:' + conf.c + '"></i><div class="text-[#111827] leading-snug">' + esc(msg) + '</div>';
+  box.appendChild(el);
+  refreshIcons();
+  while (box.children.length > 4) box.removeChild(box.firstChild);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateX(12px)'; setTimeout(() => el.remove(), 320); }, 3200);
+}
+
+/* =====================================================================
+   GAME STATE
+   ===================================================================== */
+let state = null;
+let chart = null;
+let modalOpen = false;
+
+/* ---------- simulation engine ---------- */
+function pickRegime() {
+  const list = CONFIG.marketRegimes;
+  let x = Math.random() * list.reduce((a, r) => a + r.weight, 0);
+  for (const r of list) { x -= r.weight; if (x <= 0) return r; }
+  return list[list.length - 1];
+}
+
+/* 한 분기 결과를 미리 추첨 : 종목별 범위 난수 + 시장 국면(공통) + 돌발 변수 */
+function rollQuarter(label, herd) {
+  const regime = pickRegime();
+  const regimeRate = rand(regime.min, regime.max);
+  const stocks = {};
+  STOCKS.forEach(s => {
+    const v = CONFIG.volatility[s.vol];
+    stocks[s.ticker] = { base: rand(v.minRate, v.maxRate), mkt: regimeRate, shock: 0, total: 0, real: 0 };
+  });
+  let shock = null;
+  const sc = CONFIG.shock;
+  if (Math.random() < sc.chance) {
+    const s = STOCKS[Math.floor(Math.random() * STOCKS.length)];
+    const good = Math.random() < sc.goodProbability;
+    const rate = good ? rand(sc.goodMin, sc.goodMax) : rand(sc.badMin, sc.badMax);
+    const pool = good ? s.good : s.bad;
+    shock = { ticker: s.ticker, kind: good ? 'good' : 'bad', rate, cause: pool[Math.floor(Math.random() * pool.length)] };
+    stocks[s.ticker].shock = rate;
+  }
+  // 쏠림 전망 분기 : 돌발 변수·시장 국면을 걷어내고 전 종목이 같은 방향으로 움직이도록 덮어쓰기
+  if (herd) {
+    shock = null;
+    const hc = CONFIG.herd;
+    STOCKS.forEach(st => {
+      const x = stocks[st.ticker];
+      let v;
+      if (herd.reversed) v = herd.dir === 'pos' ? rand(hc.overheatDrop.min, hc.overheatDrop.max) : rand(hc.panicRebound.min, hc.panicRebound.max);
+      else v = (herd.dir === 'pos' ? 1 : -1) * Math.max(0.5, Math.abs(x.base));
+      x.base = v; x.mkt = 0; x.shock = 0;
+    });
+  }
+  let sum = 0;
+  STOCKS.forEach(st => { const x = stocks[st.ticker]; x.total = x.base + x.mkt + x.shock; sum += x.total; });
+  const avg = sum / STOCKS.length;
+  let rg = { id: regime.id, label: regime.label, desc: regime.desc, rate: regimeRate };
+  if (herd) {
+    const id = avg >= 2 ? 'bull' : avg <= -2 ? 'bear' : 'flat';
+    const cfg = CONFIG.marketRegimes.find(r => r.id === id) || regime;
+    rg = { id: cfg.id, label: cfg.label, desc: cfg.desc, rate: avg };
+  }
+  const mi = CONFIG.marketIndex;
+  const indexDelta = rg.rate * mi.regimeWeight + avg * mi.breadthWeight + rand(-mi.noise, mi.noise);
+  return { label, regime: rg, stocks, shock, herd: herd || null, indexDelta, avgReal: 0, tpl: Math.floor(Math.random() * 1000) };
+}
+
+/* 다음 분기 추첨 : 일정 확률로 전 종목 쏠림 전망 + (70%) 반전 시나리오 */
+function rollNext(label) {
+  const hc = CONFIG.herd;
+  let herd = null;
+  if (state.herdCount < hc.maxPerGame && Math.random() < hc.chance) {
+    herd = { dir: Math.random() < 0.5 ? 'pos' : 'neg', reversed: Math.random() < hc.reverseProb };
+    state.herdCount++;
+  }
+  return rollQuarter(label, herd);
+}
+
+function finalizeAvg(o) { o.avgReal = STOCKS.reduce((a, s) => a + o.stocks[s.ticker].real, 0) / STOCKS.length; }
+
+/* 개장 전 2025 Q1~Q4 : 같은 엔진으로 3개 분기 전환을 추첨한 뒤 Q4 종가가 기준가가 되도록 역산 */
+function buildHistory() {
+  const outs = [0, 1, 2].map(i => rollQuarter(CONFIG.historyYear + ' Q' + (i + 2)));
+  const hist = {};
+  STOCKS.forEach(s => {
+    const prices = [s.base];
+    for (let i = 2; i >= 0; i--) prices.unshift(roundPrice(prices[0] / (1 + outs[i].stocks[s.ticker].total / 100)));
+    hist[s.ticker] = prices.map((price, i) => ({ label: CONFIG.historyYear + ' Q' + (i + 1), price }));
+    for (let i = 0; i < 3; i++) outs[i].stocks[s.ticker].real = (prices[i + 1] / prices[i] - 1) * 100;
+  });
+  outs.forEach(finalizeAvg);
+  const market = clamp(CONFIG.initialMarketIndex + outs.reduce((a, o) => a + o.indexDelta, 0), 5, 95);
+  return { hist, last: outs[2], outs, market };
+}
+
+/* 애널리스트 전망 : 다음 분기 방향을 accuracy 확률로만 맞힘 */
+function setOutlook() {
+  state.outlook = {};
+  if (!state.next) return;
+  if (state.next.herd) {   // 전 종목 쏠림 전망
+    STOCKS.forEach(s => { state.outlook[s.ticker] = state.next.herd.dir; });
+    return;
+  }
+  STOCKS.forEach(s => {
+    const up = state.next.stocks[s.ticker].total >= 0;
+    const right = Math.random() < CONFIG.analyst.accuracy;
+    state.outlook[s.ticker] = (up === right) ? 'pos' : 'neg';
+  });
+}
+
+function newGame() {
+  const h = buildHistory();
+  state = {
+    round: 1, finished: false, cash: CONFIG.initialCash, market: h.market,
+    last: h.last, next: null, log: [], briefs: [], briefView: 0, herdCount: 0,
+    stocks: {}, selected: STOCKS[0].ticker, qty: 1,
+    trades: [], snaps: [], outlook: {},
+    stats: { chase: 0, dip: 0, profitSells: 0, lossSells: 0 },
+    registered: false, result: null
+  };
+  STOCKS.forEach(s => { state.stocks[s.ticker] = { price: s.base, history: h.hist[s.ticker], qty: 0, avgCost: 0 }; });
+  state.next = rollNext(quarterLabel(0));
+  setOutlook();
+  // 개장 전 2025 Q2~Q4 브리핑 (이전 브리핑으로 다시 볼 수 있어요)
+  h.outs.forEach((o, i) => {
+    const live = i === h.outs.length - 1;
+    state.briefs.push(makeBrief(o, i - 1, live ? 'live' : 'history'));
+  });
+  state.briefView = state.briefs.length - 1;
+}
+
+const holdingsValue = () => STOCKS.reduce((a, s) => a + state.stocks[s.ticker].qty * state.stocks[s.ticker].price, 0);
+const totalAsset = () => state.cash + holdingsValue();
+const lastChange = t => { const h = state.stocks[t].history; return (h[h.length - 1].price / h[h.length - 2].price - 1) * 100; };
+const buyMax = () => Math.floor(state.cash / state.stocks[state.selected].price);
+
+function marketLabel(v) {
+  return v >= 75 ? '호황' : v >= 60 ? '회복' : v >= 45 ? '보통' : v >= 25 ? '위축' : '침체';
+}
+
+/* ---------- trading ---------- */
+function trade(kind) {
+  if (state.finished) { toast('시뮬레이션이 종료되었어요. 초기화 후 다시 도전해 보세요.', 'error'); play('error'); return; }
+  const t = state.selected, s = stockOf(t), st = state.stocks[t];
+  const qty = Math.floor(Number(state.qty));
+  if (!qty || qty < 1) { toast('주문 수량을 1주 이상 입력해 주세요.', 'error'); play('error'); return; }
+
+  if (kind === 'buy') {
+    const cost = qty * st.price;
+    if (cost > state.cash) { toast('주문 가능 현금이 부족해요. 최대 ' + fmtNum(buyMax()) + '주까지 매수할 수 있어요.', 'error'); play('error'); return; }
+    st.avgCost = (st.avgCost * st.qty + cost) / (st.qty + qty);
+    st.qty += qty; state.cash -= cost;
+    if (lastChange(t) > 0) state.stats.chase++; else state.stats.dip++;
+    state.trades.push({ type: 'buy', ticker: t, qty, price: st.price, round: state.round });
+    toast(s.name + ' ' + fmtNum(qty) + '주 매수 체결 · ' + fmtWon(cost), 'buy');
+    play('buy');
+  } else {
+    if (st.qty < 1) { toast('보유 중인 수량이 없어요.', 'error'); play('error'); return; }
+    if (qty > st.qty) { toast('보유 수량(' + fmtNum(st.qty) + '주)보다 많이 매도할 수 없어요.', 'error'); play('error'); return; }
+    const proceeds = qty * st.price;
+    if (st.price >= st.avgCost) state.stats.profitSells++; else state.stats.lossSells++;
+    st.qty -= qty; state.cash += proceeds;
+    if (st.qty === 0) st.avgCost = 0;
+    state.trades.push({ type: 'sell', ticker: t, qty, price: st.price, round: state.round });
+    toast(s.name + ' ' + fmtNum(qty) + '주 매도 체결 · ' + fmtWon(proceeds), 'sell');
+    play('sell');
+  }
+  renderAll(false);
+}
+
+/* ---------- round advance ---------- */
+function takeSnapshot() {
+  const total = totalAsset();
+  const hv = holdingsValue();
+  let top = 0, growth = 0, count = 0;
+  STOCKS.forEach(s => {
+    const v = state.stocks[s.ticker].qty * state.stocks[s.ticker].price;
+    if (v > 0) { count++; top = Math.max(top, v); if (s.vol === 'growth') growth += v; }
+  });
+  state.snaps.push({
+    cashRatio: total ? state.cash / total : 1,
+    topWeight: hv ? top / hv : 0,
+    growthWeight: hv ? growth / hv : 0,
+    holdCount: count, hasHold: hv > 0,
+    everInvested: state.trades.length > 0,
+    herd: state.next && state.next.herd ? { dir: state.next.herd.dir, reversed: state.next.herd.reversed } : null
+  });
+}
+
+function advance() {
+  if (state.finished) { showResult(); return; }
+  ensureAudio();
+  takeSnapshot();
+  const o = state.next;
+  const before = totalAsset();
+  const label = o.label;
+  let best = null;
+
+  STOCKS.forEach(s => {
+    const st = state.stocks[s.ticker], x = o.stocks[s.ticker];
+    const np = roundPrice(st.price * (1 + x.total / 100));
+    x.real = (np / st.price - 1) * 100;
+    if (!best || x.real > best.pct) best = { name: s.name, pct: x.real };
+    st.price = np;
+    st.history.push({ label, price: np });
+  });
+  finalizeAvg(o);
+  state.market = clamp(state.market + o.indexDelta, 0, 100);
+  state.last = o;
+  state.log.push({ label, headline: buildBriefing(o).headline });
+
+  const after = totalAsset();
+  const chg = (after / before - 1) * 100;
+  state.round++;
+
+  if (state.round > CONFIG.totalRounds) {
+    state.finished = true; state.next = null;
+    setOutlook();
+    state.briefs.push(makeBrief(o, state.round, 'end'));
+    state.briefView = state.briefs.length - 1;
+    finishGame();
+    renderAll(true);
+    showResult();
+    return;
+  }
+  state.next = rollNext(quarterLabel(state.round - 1));
+  setOutlook();
+  state.briefs.push(makeBrief(o, state.round, 'live'));
+  state.briefView = state.briefs.length - 1;
+  play('quarter');
+  toast(label + ' 마감 · 총 자산 ' + fmtWon(after) + ' (' + fmtPct(chg) + ') · 최고 상승 ' + best.name + ' ' + fmtPct(best.pct, 1) + (o.shock ? ' · 돌발 ' + (o.shock.kind === 'good' ? '호재' : '악재') + ' 발생' : ''), 'event');
+  renderAll(true);
+}
+
+/* ---------- finish / analysis ---------- */
+function gradeOf(ret) { return CONFIG.grades.find(g => ret >= g.min) || CONFIG.grades[CONFIG.grades.length - 1]; }
+
+const STYLE_TYPES = {
+  growth: { type: '기회 포착 성장형',
+    desc: '변동이 큰 성장 종목에 적극적으로 투자하며 기회를 잡으려는 도전적인 성향이에요. 수익 기회가 큰 만큼 흔들림도 기꺼이 감수하는 스타일이에요.',
+    strength: '새로운 흐름과 성장 시장을 먼저 읽는 감각', field: '마케팅·브랜드',
+    tip: '안정형 종목을 일부 섞으면 큰 하락 분기에도 흔들림이 줄어요.' },
+  balanced: { type: '균형 분산 전략가',
+    desc: '여러 종목에 자산을 나누고 현금도 적절히 남겨 두는 안정적인 전략가형이에요. 한 번의 흔들림에 크게 다치지 않는 포트폴리오를 만들었어요.',
+    strength: '한정된 자원을 여러 곳에 나눠 배분하는 판단력', field: '경영전략',
+    tip: '뉴스와 전망이 맞아떨어지는 업종에 비중을 조금 더 싣는 연습을 해 보세요.' },
+  defensive: { type: '리스크 방어 안정형',
+    desc: '현금과 안정형 종목을 중심으로 손실을 줄이는 데 집중한 성향이에요. 위험이 보이면 먼저 한 발 물러서는 신중함이 돋보여요.',
+    strength: '위험을 계산하고 자산을 지키는 감각', field: '재무·투자',
+    tip: '현금이 많으면 안전하지만 기회도 줄어요. 확신이 설 때 비중을 조금씩 늘려 보세요.' },
+  contrarian: { type: '역발상 판단형',
+    desc: '모두가 한쪽으로 몰릴 때 한 발 물러서 판단하는 성향이에요. 분위기보다 근거를 따지는 습관이 보여요.',
+    strength: '군중의 분위기에 휩쓸리지 않고 근거로 판단하는 힘', field: '데이터 분석',
+    tip: '반대로 가는 것이 항상 정답은 아니에요. 근거를 함께 확인하는 습관을 이어 가세요.' },
+  watch: { type: '신중 관망형',
+    desc: '섣불리 움직이지 않고 시장을 지켜보며 기회를 기다린 성향이에요. 거래를 아낀 만큼 큰 실수도 줄었어요.',
+    strength: '충분히 정보를 모은 뒤 움직이는 신중함', field: '데이터 분석',
+    tip: '지켜보는 것도 전략이지만, 소액으로 직접 경험해 보면 판단력이 더 빨리 자라요.' }
+};
+
+function analyzeStyle() {
+  const avg = (arr, fn) => arr.length ? arr.reduce((a, x) => a + fn(x), 0) / arr.length : 0;
+  const trades = state.trades.length;
+  const buys = state.trades.filter(t => t.type === 'buy').length;
+  const holdSnaps = state.snaps.filter(sn => sn.hasHold);
+  const avgCash = avg(state.snaps, sn => sn.cashRatio);
+  const avgTop = avg(holdSnaps, sn => sn.topWeight);
+  const avgGrowth = avg(holdSnaps, sn => sn.growthWeight);
+  const avgHold = avg(state.snaps, sn => sn.holdCount);
+  const growthTrades = state.trades.filter(t => stockOf(t.ticker).vol === 'growth').length;
+  const growthShare = trades ? growthTrades / trades : 0;
+  const { chase, dip } = state.stats;
+  const dipRatio = (chase + dip) ? dip / (chase + dip) : 0.5;
+
+  /* 쏠림·반전 국면 대응 : 모두 긍정일 때 올인했는가 / 모두 부정일 때 전량 매도했는가 */
+  let calm = 0, shaken = 0;
+  const herdSnaps = state.snaps.filter(sn => sn.herd);
+  herdSnaps.forEach(sn => {
+    const exposure = 1 - sn.cashRatio;
+    if (sn.herd.dir === 'pos') {
+      if (sn.hasHold && exposure >= 0.95) shaken++;
+      else if (sn.everInvested && exposure <= 0.8) calm++;
+    } else {
+      if (sn.everInvested && exposure < 0.1) shaken++;
+      else if (exposure >= 0.3) calm++;
+    }
+  });
+
+  let key;
+  if (trades === 0 || avgCash >= 0.9) key = 'watch';
+  else if (avgCash >= 0.55 || (avgGrowth <= 0.2 && avgCash >= 0.35)) key = 'defensive';
+  else if ((buys >= 3 && dipRatio >= 0.6 && shaken === 0) || (calm >= 1 && shaken === 0 && (chase + dip) >= 2 && dipRatio >= 0.5)) key = 'contrarian';
+  else if (avgHold >= 3 && avgTop <= 0.45 && avgGrowth < 0.6) key = 'balanced';
+  else if (growthShare >= 0.5 || avgGrowth >= 0.5 || avgTop >= 0.7) key = 'growth';
+  else key = 'balanced';
+  const t = STYLE_TYPES[key];
+
+  let herdNote = '';
+  if (shaken > 0) herdNote = '쏠림 국면에서 분위기에 흔들린 순간이 있었어요. 모두가 한쪽을 외칠수록 비중을 나눠 대응해 보세요.';
+  else if (calm > 0) herdNote = '모두가 한쪽을 외치는 쏠림 국면에서도 침착하게 대응했어요.';
+
+  return {
+    key, type: t.type, desc: t.desc, strength: t.strength, field: t.field, tip: t.tip, herdNote,
+    stats: [
+      ['보유 분산도', avgHold.toFixed(1) + '개 종목'],
+      ['평균 현금 비중', Math.round(avgCash * 100) + '%'],
+      ['고변동 종목 거래 비중', trades ? Math.round(growthShare * 100) + '%' : '-'],
+      ['쏠림·반전 국면 대응', herdSnaps.length ? '침착 ' + calm + ' · 흔들림 ' + shaken + ' (총 ' + herdSnaps.length + '회)' : '해당 국면 없음']
+    ]
+  };
+}
+
+function finishGame() {
+  const asset = totalAsset();
+  const ret = (asset / CONFIG.initialCash - 1) * 100;
+  state.result = { asset, ret, grade: gradeOf(ret), style: analyzeStyle() };
+}
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function renderHeader() {
+  const r = Math.min(state.round, CONFIG.totalRounds);
+  const elTitle = $('#headerTitle');
+  if (elTitle) elTitle.textContent = CONFIG.brandName;
+  const elRound = $('#roundBadge');
+  if (elRound) {
+    elRound.textContent = r + '/' + CONFIG.totalRounds;
+    elRound.title = quarterLabel(r - 1) + (state.finished ? ' (종료)' : '');
+  }
+  const elHint = $('#listHint');
+  if (elHint) elHint.textContent = '전망 적중률 약 ' + Math.round(CONFIG.analyst.accuracy * 100) + '% · 종목을 눌러 상세 확인';
+  const elFoot = $('#footerNote');
+  if (elFoot) elFoot.textContent = CONFIG.footerNote;
+  const m = $('#btnMute');
+  if (m) {
+    m.innerHTML = '<i data-lucide="' + (muted ? 'volume-x' : 'volume-2') + '" class="w-4 h-4"></i>';
+    m.title = muted ? '효과음 켜기' : '효과음 음소거';
+    m.setAttribute('aria-label', m.title);
+  }
+  // 삭제된 요소를 참조하던 구버전 id도 존재할 때만 안전하게 갱신
+  const elQuarter = $('#quarter-label'); if (elQuarter) elQuarter.textContent = quarterLabel(r - 1);
+  const elDept = $('#dept-badge'); if (elDept) elDept.textContent = CONFIG.league;
+}
+
+function renderTicker() {
+  const items = STOCKS.map(s => {
+    const c = lastChange(s.ticker), p = state.stocks[s.ticker].price;
+    return '<span class="inline-flex items-center gap-2 px-5">' +
+      '<span class="font-bold text-ksnu-blue">' + s.ticker + '</span>' +
+      '<span class="text-[#4B5563]">' + esc(s.name) + '</span>' +
+      '<span class="font-semibold tnum">' + fmtWon(p) + '</span>' +
+      '<span class="font-semibold tnum ' + colorCls(c) + '">' + arrow(c) + ' ' + Math.abs(c).toFixed(2) + '%</span>' +
+      '<span class="text-[#D9DFE7] pl-3">|</span></span>';
+  }).join('');
+  $('#tickerTape').innerHTML = '<div class="ticker-track">' + items + items + items + items + '</div>';
+}
+
+function renderSummary() {
+  const total = totalAsset();
+  const diff = total - CONFIG.initialCash, pct = diff / CONFIG.initialCash * 100;
+  const r = Math.min(state.round, CONFIG.totalRounds);
+  const progress = state.finished ? 100 : ((state.round - 1) / CONFIG.totalRounds) * 100;
+  const btnLabel = state.finished ? '결산 결과 보기' : (state.round === CONFIG.totalRounds ? '최종 결산 보기' : '다음 분기 진행');
+  const btnIcon = state.finished ? 'award' : 'skip-forward';
+  const mk = state.market;
+
+  $('#summaryCards').innerHTML =
+    '<div class="card p-4">' +
+      '<div class="flex items-center gap-1.5 text-xs text-[#4B5563]"><i data-lucide="wallet" class="w-3.5 h-3.5"></i>총 평가 자산</div>' +
+      '<div class="mt-1.5 text-2xl font-extrabold tnum">' + fmtWon(total) + '</div>' +
+      '<div class="mt-1 text-sm font-semibold tnum ' + colorCls(diff) + '">' + arrow(diff) + ' ' + fmtWonSigned(diff) + ' (' + fmtPct(pct) + ')</div>' +
+      '<div class="mt-1 text-xs text-[#6B7280]">초기 자본 ' + fmtWon(CONFIG.initialCash) + '</div>' +
+    '</div>' +
+    '<div class="card p-4">' +
+      '<div class="flex items-center gap-1.5 text-xs text-[#4B5563]"><i data-lucide="banknote" class="w-3.5 h-3.5"></i>주문 가능 현금</div>' +
+      '<div class="mt-1.5 text-2xl font-extrabold tnum">' + fmtWon(state.cash) + '</div>' +
+      '<div class="mt-1 text-sm text-[#4B5563] tnum">주식 평가액 ' + fmtWon(holdingsValue()) + '</div>' +
+      '<div class="mt-1 text-xs text-[#6B7280]">현금 비중 ' + Math.round(state.cash / total * 100) + '%</div>' +
+    '</div>' +
+    '<div class="card p-4">' +
+      '<div class="flex items-center justify-between text-xs text-[#4B5563]"><span class="flex items-center gap-1.5"><i data-lucide="gauge" class="w-3.5 h-3.5"></i>시장 경기 지수</span><span class="font-bold text-ksnu-blue">' + marketLabel(mk) + '</span></div>' +
+      '<div class="mt-1.5 text-2xl font-extrabold tnum">' + mk.toFixed(1) + '<span class="text-sm font-medium text-[#6B7280]"> / 100</span></div>' +
+      '<div class="mt-2.5 h-1.5 bg-[#E8ECF1] overflow-hidden"><div class="h-full transition-all duration-700" style="width:' + mk + '%;background:linear-gradient(90deg,#004B93,#F37321)"></div></div>' +
+      '<div class="mt-1 flex justify-between text-xs text-[#6B7280]"><span>침체</span><span>보통</span><span>호황</span></div>' +
+    '</div>' +
+    '<div class="card p-4">' +
+      '<div class="flex items-center justify-between text-xs text-[#4B5563]"><span class="flex items-center gap-1.5"><i data-lucide="flag" class="w-3.5 h-3.5"></i>라운드 진행</span><span class="font-bold tnum text-[#111827]">' + r + ' / ' + CONFIG.totalRounds + '</span></div>' +
+      '<div class="mt-2 h-1.5 bg-[#E8ECF1] overflow-hidden"><div class="h-full bg-ksnu-blue transition-all duration-500" style="width:' + progress + '%"></div></div>' +
+      '<button data-action="advance" class="mt-3 w-full h-10 rounded-sm bg-ksnu-blue text-white text-sm font-bold hover:brightness-110 flex items-center justify-center gap-1.5"><i data-lucide="' + btnIcon + '" class="w-4 h-4"></i>' + btnLabel + '</button>' +
+      '<p class="mt-2.5 text-center text-xs text-[#6B7280]">' + (state.finished ? '모든 분기가 끝났어요. 결산 결과를 확인해 보세요' : '매매를 마친 뒤 다음 분기로 넘어가세요') + '</p>' +
+    '</div>';
+}
+
+/* 직전 분기의 실제 결과를 바탕으로 브리핑 문구를 자동 생성 */
+function herdWhy(o) {
+  return o.herd.dir === 'pos'
+    ? '모두가 상승을 확신하던 순간 차익 실현 매물이 쏟아지며 시장이 급락했습니다.'
+    : '시장 전체가 비관적이었지만 저가 매수세가 유입되며 예상 밖의 강한 반등이 나타났습니다.';
+}
+/* 쏠림 직전 브리핑 힌트 : 결과 방향은 알려주지 않고, 쏠림 자체가 위험 신호라는 이유를 설명 */
+function herdHintHtml(dir) {
+  const pos = dir === 'pos';
+  const title = pos ? '전망이 전부 긍정이에요' : '전망이 전부 부정이에요';
+  const body = pos
+    ? '모두가 오른다고 믿을 때는 이미 많은 사람이 주식을 사 둔 상태라, 작은 악재에도 이익을 챙기려는 매도가 몰릴 수 있어요. 시장이 예상과 반대로 움직이는 경우도 많으니 한 번에 전액 투자하지 말고 일부 현금을 남겨 두세요.'
+    : '모두가 불안해서 팔 때는 팔 사람이 이미 다 판 경우가 많아, 작은 호재에도 사려는 사람이 늘어 반등할 수 있어요. 시장이 예상과 반대로 움직이는 경우도 많으니 겁먹고 전량 매도하기보다 일부만 정리하고 지켜보세요.';
+  return '<div class="mt-3 pt-3 border-t border-[#E8ECF1]">' +
+    '<div class="flex items-center gap-2"><span class="inline-flex items-center gap-1 px-1.5 py-px border border-[#F37321] text-[#F37321] text-xs font-bold rounded-sm"><i data-lucide="triangle-alert" class="w-3 h-3"></i>쏠림 주의</span>' +
+    '<span class="text-xs font-bold text-[#111827]">' + title + '</span></div>' +
+    '<p class="mt-1.5 text-[14px] text-[#4B5563] leading-relaxed">' + body + '</p></div>';
+}
+function herdTip(o) {
+  return o.herd.dir === 'pos'
+    ? '모두가 긍정적일 때 전액 매수(올인)하면 급락 시 큰 손실을 볼 수 있어요. 항상 일부 현금을 남겨두세요.'
+    : '부정적 전망만 보고 성급히 전량 매도하면 반등 기회를 놓칠 수 있어요. 시장 쏠림을 경계하세요.';
+}
+function buildBriefing(o) {
+  const pct = n => fmtPct(n, 1);
+  const rows = STOCKS.map(s => ({ s, r: o.stocks[s.ticker].real }));
+  const best = rows.reduce((a, b) => (b.r > a.r ? b : a));
+  const worst = rows.reduce((a, b) => (b.r < a.r ? b : a));
+  const avg = rows.reduce((a, b) => a + b.r, 0) / rows.length;
+  const rg = o.regime;
+  const acc = Math.round(CONFIG.analyst.accuracy * 100);
+  const summary = o.label + ' 시장은 ' + rg.desc + '(공통 흐름 ' + pct(rg.rate) + ')로 마감했어요. 최고 성과 ' + best.s.name + ' ' + pct(best.r) + ', 최저 성과 ' + worst.s.name + ' ' + pct(worst.r) + ', 전 종목 평균 ' + pct(avg) + '예요.';
+  let headline, desc, icon, flash = false, tips;
+
+  if (o.herd && o.herd.reversed) {
+    const over = o.herd.dir === 'pos';
+    flash = false; icon = over ? 'flame' : 'trending-up';
+    headline = over ? '[과열 반전] 모두가 긍정하던 시장, 전 종목 동반 하락' : '[공포 반전] 모두가 비관하던 시장, 전 종목 동반 반등';
+    desc = herdWhy(o) + ' ' + summary;
+    tips = [herdTip(o)];
+  } else if (o.shock) {
+    const sh = o.shock, st = stockOf(sh.ticker), r = o.stocks[sh.ticker].real, good = sh.kind === 'good';
+    flash = true; icon = 'zap';
+    headline = '[속보] ' + st.name + ', ' + sh.cause;
+    desc = st.name + '에 돌발 ' + (good ? '호재' : '악재') + '가 터졌어요. 이번 분기 주가는 ' + pct(r) + ' 움직였어요.' +
+      (good && r < 0 ? ' (호재에도 시장·업황 부담에 눌렸어요) ' : '') + (!good && r > 0 ? ' (악재에도 시장 흐름 덕에 버텼어요) ' : ' ') + summary;
+    tips = ['돌발 호재·악재는 미리 알 수 없어요. 한 종목에 모든 자산을 걸지 않는 것이 가장 기본적인 대비예요.',
+            '속보 한 줄에 주가가 크게 움직여요. 분산 투자와 현금 비중이 돌발 변수를 이겨내는 힘이 됩니다.'];
+  } else {
+    if (worst.r >= 0) { icon = 'trending-up'; headline = '전 종목 상승 마감… ' + best.s.name + ' ' + pct(best.r) + ' 앞장'; }
+    else if (best.r <= 0) { icon = 'trending-down'; headline = '전 종목 하락 마감… ' + worst.s.name + ' ' + pct(worst.r) + ' 낙폭 최대'; }
+    else if (rg.id === 'bull') {
+      icon = 'trending-up';
+      headline = [ '강세장 속 ' + best.s.name + ' ' + pct(best.r) + ' 상승 주도', '투자 심리 개선… ' + best.s.name + ' ' + pct(best.r) + ' 가장 크게 올라' ][o.tpl % 2];
+    } else if (rg.id === 'bear') {
+      icon = 'trending-down';
+      headline = [ '약세장에 투자 심리 위축… ' + worst.s.name + ' ' + pct(worst.r) + ' 급락', '시장 약세 속 ' + best.s.name + ' ' + pct(best.r) + ' 상대적 선방' ][o.tpl % 2];
+    } else {
+      icon = 'minus';
+      headline = [ '보합권 장세 속 종목별 희비 교차', '관망세 짙은 시장… ' + best.s.name + ' ' + pct(best.r) + ', ' + worst.s.name + ' ' + pct(worst.r) ][o.tpl % 2];
+    }
+    desc = summary;
+    tips = rg.id === 'bull' ? ['강세장에서도 종목별 상승 폭은 크게 달라요. 변동 범위가 큰 종목일수록 기회와 위험이 함께 커져요.', '시장이 좋을 때일수록 욕심이 커지기 쉬워요. 현금 비중을 어느 정도 남겨 두세요.']
+         : rg.id === 'bear' ? ['약세장에서는 현금 비중이 손실을 줄여 주는 완충 장치가 돼요.', '종목마다 분기 변동 범위가 달라요. 범위가 좁은 종목은 약세장에서도 낙폭 한도가 상대적으로 작아요. 기업 리포트에서 확인해 보세요.']
+         : ['보합장에서는 시장 흐름보다 종목 고유의 변동이 성과를 가르는 경우가 많아요.', '애널리스트 전망은 참고용이에요. 적중률은 약 ' + acc + '%라서 절반 가까이는 빗나가요.'];
+  }
+  return { headline, desc, icon, flash, tip: tips[o.tpl % tips.length] };
+}
+
+/* =====================================================================
+   BRIEFING : 4가지 핵심 콘텐츠 (시장 요약 / TOP 해설 / 관전 포인트 / 1분 투자 가이드)
+   ===================================================================== */
+const GUIDES = [
+  { title: '분산 투자', body: '“달걀을 한 바구니에 담지 마라”는 말처럼, 여러 종목에 나눠 투자하면 한 종목이 크게 떨어져도 전체 자산이 받는 충격이 줄어요.',
+    tip: '보유 종목이 1~2개뿐이라면, 하는 일이 다른 업종의 종목을 하나 더 골라 자산을 나눠 보세요.' },
+  { title: '분할 매수', body: '사고 싶은 만큼을 한 번에 사지 않고 여러 번에 나눠 사는 방법이에요. 사자마자 떨어져도 다음에 더 싼 값에 살 기회가 생겨요.',
+    tip: '10주를 사고 싶다면 이번 분기에 5주, 다음 분기에 5주로 나눠 주문해 보세요.' },
+  { title: '차익 실현', body: '오른 주식을 팔아서 이익을 실제 현금으로 바꾸는 일이에요. 화면 속 수익은 계속 들고 있으면 다시 사라질 수도 있어요.',
+    tip: '수익률이 +10% 이상인 종목이 있다면 절반만 팔아 이익을 확정해 보세요. 나머지는 더 오를 때를 위해 남겨 둘 수 있어요.' },
+  { title: '현금 비중', body: '내 전체 자산 중 주식으로 바꾸지 않고 현금으로 들고 있는 비율이에요. 시장이 흔들릴 때 버팀목이 되고, 좋은 기회가 왔을 때 쓸 실탄이 돼요.',
+    tip: '위쪽 요약 카드에서 현금 비중을 확인하고, 20~30% 정도는 남겨 두는 연습을 해 보세요.' },
+  { title: '평균 단가', body: '여러 번에 나눠 산 주식의 평균 구매 가격이에요. 현재가가 평균 단가보다 높으면 수익, 낮으면 손실 상태예요.',
+    tip: '내 보유 포트폴리오 표에서 평균단가와 현재가를 비교해, 어떤 종목이 수익권인지 먼저 확인해 보세요.' },
+  { title: '변동성 관리', body: '주가가 오르내리는 폭이 얼마나 큰지가 변동성이에요. 폭이 큰 종목은 크게 벌 기회도, 크게 잃을 위험도 함께 가지고 있어요.',
+    tip: '성장형 종목 비중이 절반을 넘는다면 안정형 종목을 섞어 흔들림을 줄여 보세요. 기업 탭에서 분기 변동 범위를 볼 수 있어요.' },
+  { title: '손실 제한', body: '손실이 더 커지기 전에, 미리 정한 기준에서 정리하는 습관이에요. 기준 없이 버티다 큰 손실로 이어지는 일을 막아 줘요.',
+    tip: '-10% 아래로 내려간 종목이 있다면 계속 들고 갈 이유를 한 줄로 적어 보세요. 이유가 없다면 일부를 정리해 보세요.' },
+  { title: '비중 조절', body: '많이 오른 종목은 내 자산에서 차지하는 비중이 커져서, 나도 모르게 위험이 한쪽으로 쏠려요. 쏠린 비중을 다시 고르게 맞추는 일이에요.',
+    tip: '한 종목이 내 주식 자산의 절반을 넘는다면 일부를 팔아 다른 종목이나 현금으로 나눠 보세요.' },
+  { title: '정보 걸러 듣기', body: '뉴스와 전문가 전망은 참고 자료일 뿐 정답이 아니에요. 같은 소식이라도 주가에 반영되는 정도는 매번 달라요.',
+    tip: '애널리스트 전망이 “긍정”이어도 전 재산을 걸지 말고, 정해 둔 예산의 일부만 투자해 보세요.' },
+  { title: '감정 다스리기', body: '오른다고 따라 사고 내린다고 서둘러 파는 것은 가장 흔한 실수예요. 미리 정한 원칙이 흔들리는 마음을 지켜 줘요.',
+    tip: '주문 버튼을 누르기 전에 “왜 사는가(파는가)”를 한 문장으로 말해 보고, 이유가 분명할 때만 거래하세요.' }
+];
+
+const QUICK_TIPS = [
+  '한 종목에 몰아 넣기보다 2~3개 종목에 나눠 투자하면 손실 위험을 줄일 수 있어요.',
+  '사고 싶은 수량을 한 번에 사기보다 두세 번에 나눠 사면 가격 부담이 줄어요.',
+  '수익이 난 종목은 일부만 팔아 이익을 확정해 두면 마음이 편해요.',
+  '현금을 20~30% 남겨 두면 시장이 흔들릴 때 든든하고, 기회가 올 때 쓸 수 있어요.',
+  '포트폴리오의 평균단가보다 현재가가 높으면 수익, 낮으면 손실 상태예요.',
+  '변동 범위가 큰 종목 비중이 높다면 안정형 종목을 섞어 흔들림을 줄여 보세요.',
+  '손실이 -10%를 넘은 종목은 계속 들고 갈 이유가 있는지 한 번 점검해 보세요.',
+  '한 종목이 내 주식의 절반을 넘으면 일부를 나눠 다른 종목으로 옮겨 보세요.',
+  '애널리스트 전망은 참고용이에요. 정해 둔 예산의 일부만 걸어 보세요.',
+  '오른다고 따라 사지 말고, 사는 이유를 한 문장으로 말해 본 뒤 주문하세요.'
+];
+const pctHtml = n => '<span class="font-bold tnum ' + colorCls(n) + '">' + fmtPct(n, 1) + '</span>';
+const nameHtml = name => '<b class="text-[#111827]">' + esc(name) + '</b>';
+const moodHtml = rg => '<b class="' + (rg.id === 'bull' ? 'text-up' : rg.id === 'bear' ? 'text-down' : 'text-[#111827]') + '">' + esc(rg.label) + '</b>';
+
+function moversOf(o) {
+  const rows = STOCKS.map(st => ({ s: st, r: o.stocks[st.ticker].real }));
+  const best = rows.reduce((a, b) => (b.r > a.r ? b : a));
+  const worst = rows.reduce((a, b) => (b.r < a.r ? b : a));
+  const avg = rows.reduce((a, b) => a + b.r, 0) / rows.length;
+  return { rows, best, worst, avg, up: rows.filter(x => x.r > 0).length, down: rows.filter(x => x.r < 0).length };
+}
+
+/* 시장 상황 : 1~2문장 */
+function marketSummaryHtml(o) {
+  const m = moversOf(o), rg = o.regime;
+  const why = {
+    bull: ['경기가 좋아질 것이란 기대에 주식을 사려는 사람이 늘어 대부분의 종목이 함께 올랐어요.', '분위기가 밝아져 “지금 사자”는 주문이 늘면서 시장 전체가 올랐어요.'],
+    flat: ['사려는 사람과 팔려는 사람이 비슷해서 시장 전체는 크게 움직이지 않았어요.', '뚜렷한 호재도 악재도 없어 지켜보는 사람이 많았고 전체 주가는 제자리걸음이었어요.'],
+    bear: ['경기가 나빠질까 걱정하는 사람이 늘어 주식을 팔려는 사람이 많아지며 대부분의 종목이 함께 내렸어요.', '불안한 분위기에 위험을 피하려는 사람이 늘면서 시장 전체가 눌렸어요.']
+  }[rg.id][o.tpl % 2];
+  return '이번 분기 시장은 ' + moodHtml(rg) + ' 분위기였고 평균 등락률은 ' + pctHtml(m.avg) + '였어요. ' + esc(o.herd && o.herd.reversed ? herdWhy(o) : why);
+}
+
+/* ② TOP 상승 & 하락 해설 + 돌발 이슈 */
+function whyText(st, o, dir) {
+  const sh = o.shock, rg = o.regime;
+  if (sh && sh.ticker === st.ticker) {
+    if (dir === 'up') return sh.kind === 'good' ? sh.cause + ' 소식에 기대가 커졌어요.' : sh.cause + ' 악재가 있었지만 시장 분위기와 기업 자체의 힘이 이를 덮었어요.';
+    return sh.kind === 'bad' ? sh.cause + ' 때문에 걱정이 커졌어요.' : sh.cause + ' 호재가 있었지만 시장과 업황의 부담이 더 크게 작용했어요.';
+  }
+  const pool = dir === 'up' ? st.upWhy : st.downWhy;
+  let t = pool[o.tpl % pool.length];
+  if (dir === 'up' && rg.id === 'bull') t += ' 시장 분위기도 한몫했어요.';
+  if (dir === 'down' && rg.id === 'bear') t += ' 시장 약세도 겹쳤어요.';
+  return t;
+}
+const orangeTag = txt => '<span class="inline-block px-1.5 py-px border border-[#F37321] text-[#F37321] text-xs font-bold leading-snug">' + txt + '</span>';
+
+/* ③ 다음 분기 관전 포인트 (결과를 알려주지 않는 힌트) */
+function buildHint(o, mode) {
+  if (mode === 'end') return { t1: '모든 분기가 끝났어요. “결산 결과 보기”에서 나의 최종 성적과 투자 성향을 확인해 보세요.', t2: null };
+  const m = moversOf(o), rg = o.regime;
+  let t1;
+  if (o.shock) {
+    const st = stockOf(o.shock.ticker);
+    t1 = o.shock.kind === 'good'
+      ? st.name + '(' + st.sector + ')는 호재로 크게 움직였어요. 속보 뒤에 주가가 어떻게 흘러갈지는 알 수 없으니, 뒤늦게 한꺼번에 따라 사는 것은 조심하세요.'
+      : st.name + '(' + st.sector + ')는 악재로 크게 움직였어요. 싸 보인다고 한꺼번에 사기보다, 나눠서 지켜보는 쪽이 안전해요.';
+  } else if (rg.id === 'bull') {
+    t1 = [m.best.s.sector + ' 업종이 분위기를 이끌었어요. 다만 시장 분위기는 분기마다 새로 정해져서, 오름세가 이어질지 쉬어갈지는 알 수 없어요.',
+          '강세 뒤라 마음이 급해지기 쉬워요. 변동 범위가 넓은 종목일수록 다음 분기 결과 차이도 커진다는 점을 기억하세요.'][o.tpl % 2];
+  } else if (rg.id === 'bear') {
+    t1 = [m.worst.s.sector + ' 업종이 특히 약했어요. 약세가 이어질지 반등할지는 정해져 있지 않으니, 안정형 종목과 현금으로 완충 장치를 두면 마음이 편해요.',
+          '약세 뒤에는 반등을 기대하게 되지만 보장은 없어요. 변동 범위가 넓은 종목은 반등 폭도, 추가 하락 폭도 커요.'][o.tpl % 2];
+  } else {
+    t1 = ['방향이 뚜렷하지 않은 장세였어요. 이런 때는 시장 전체보다 종목 하나하나의 움직임이 성과를 가르는 경우가 많아요.',
+          '다음 분기 분위기는 새로 정해져요. 한쪽에 크게 걸기보다 업종이 다른 종목을 나눠 담아 두는 것이 무난해요.'][o.tpl % 2];
+  }
+  let t2 = null;
+  if (mode === 'live') {
+    const pos = STOCKS.filter(x => state.outlook[x.ticker] === 'pos').map(x => x.name);
+    const neg = STOCKS.filter(x => state.outlook[x.ticker] === 'neg').map(x => x.name);
+    const herd = state.next && state.next.herd && Math.random() < CONFIG.herd.hintProb ? state.next.herd.dir : null;
+    t2 = { pos, neg, herd };
+  }
+  return { t1, t2 };
+}
+
+function makeBrief(o, shownRound, mode) {
+  const n = GUIDES.length;
+  return { o, guide: (((shownRound - 1) % n) + n) % n, hint: buildHint(o, mode) };
+}
+
+let lastBriefKey = '';
+function renderBriefing() {
+  const el = $('#briefing');
+  if (!el || !state.briefs.length) return;
+  const len = state.briefs.length, v = clamp(state.briefView, 0, len - 1);
+  state.briefView = v;
+  const b = state.briefs[v], o = b.o, head = buildBriefing(o), latest = v === len - 1;
+  const key = v + ':' + len;
+  const anim = key !== lastBriefKey ? 'fade-in' : '';
+  lastBriefKey = key;
+
+  const chip = !latest
+    ? '<span class="px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0 border border-[#D9DFE7] text-[#4B5563] flex items-center gap-1"><i data-lucide="history" class="w-3 h-3"></i>지난 브리핑</span>'
+    : head.flash
+      ? '<span class="px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0 border border-[#F37321] text-[#F37321] flex items-center gap-1"><i data-lucide="zap" class="w-3 h-3"></i>속보</span>'
+      : '<span class="px-2 py-0.5 rounded-sm whitespace-nowrap shrink-0 border border-ksnu-orange/50 text-ksnu-orange flex items-center gap-1"><i data-lucide="newspaper" class="w-3 h-3"></i>경제 브리핑</span>';
+  const r = Math.min(state.round, CONFIG.totalRounds);
+  const meta = o.label + ' 마감 리뷰' + (latest ? (state.finished ? ' · 시뮬레이션 종료' : ' · ' + quarterLabel(r - 1) + ' ' + r + '/' + CONFIG.totalRounds + '라운드 진행') : '');
+  const navBtn = (act, icon, label, dis, right) =>
+    '<button data-action="' + act + '" ' + (dis ? 'disabled' : '') + ' class="h-8 px-2.5 border border-[#D9DFE7] rounded-sm bg-white text-xs font-semibold text-[#4B5563] hover:bg-[#F4F5F7] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1">' +
+    (right ? label + '<i data-lucide="' + icon + '" class="w-3.5 h-3.5"></i>' : '<i data-lucide="' + icon + '" class="w-3.5 h-3.5"></i>' + label) + '</button>';
+
+  /* left : headline + 1~2 sentences + best / worst badges */
+  const m = moversOf(o);
+  const sh = o.shock;
+  const badge = (label, item, dir) => {
+    const isShock = sh && sh.ticker === item.s.ticker;
+    return '<span title="' + esc(whyText(item.s, o, dir)) + '" class="inline-flex items-center gap-1.5 h-7 px-2 border border-[#D9DFE7] rounded-sm bg-white text-xs">' +
+      '<span class="font-bold ' + colorCls(item.r) + '">' + label + '</span>' +
+      '<span class="font-bold text-[#111827]">' + esc(item.s.name) + '</span>' +
+      '<span class="font-bold tnum ' + colorCls(item.r) + '">' + fmtPct(item.r, 1) + '</span>' +
+      (isShock ? orangeTag(sh.kind === 'good' ? '돌발 호재' : '돌발 악재') : '') + '</span>';
+  };
+  const hv = o.herd && o.herd.reversed ? o.herd : null;
+  const herdTag = hv
+    ? (hv.dir === 'pos'
+        ? '<span class="inline-flex items-center gap-1 h-7 px-2 border border-[#F37321] text-[#F37321] rounded-sm text-xs font-bold"><i data-lucide="flame" class="w-3 h-3"></i>과열 반전</span>'
+        : '<span class="inline-flex items-center gap-1 h-7 px-2 border border-[#004B93] text-[#004B93] rounded-sm text-xs font-bold"><i data-lucide="undo-2" class="w-3 h-3"></i>공포 반전</span>')
+    : '';
+  const tipText = hv ? herdTip(o) : QUICK_TIPS[b.guide];
+  const tipColor = hv && hv.dir === 'neg' ? 'text-[#004B93]' : 'text-ksnu-orange';
+  const upLabel = m.best.r > 0 ? '상승' : '선방';
+  const dnLabel = m.worst.r < 0 ? '하락' : '최소 상승';
+
+  /* right : investment check */
+  const a = b.hint.t2;
+  const chips = (list, tone) => list.map(st => {
+    const sel = st.ticker === state.selected;
+    const cls = tone === 'pos'
+      ? 'text-up border-[#FDA4AF] hover:bg-[#FFF1F2] ' + (sel ? 'bg-[#FFF1F2] border-up' : 'bg-white')
+      : 'text-down border-[#93C5FD] hover:bg-[#EFF6FF] ' + (sel ? 'bg-[#EFF6FF] border-down' : 'bg-white');
+    return '<button data-ticker="' + st.ticker + '" data-chip="1" title="' + esc(st.name) + ' 선택" class="h-7 px-2.5 border rounded-sm text-xs font-semibold ' + cls + '">' + esc(st.name) + '</button>';
+  }).join('');
+  const byName = names => names.map(n => STOCKS.find(x => x.name === n));
+  let check;
+  if (a) {
+    check =
+      '<div class="flex items-start gap-3"><div class="w-16 shrink-0 pt-1 text-xs font-bold text-up">매수 고려</div><div class="flex flex-wrap gap-1.5">' + (a.pos.length ? chips(byName(a.pos), 'pos') : '<span class="text-xs text-[#6B7280] pt-1">해당 없음</span>') + '</div></div>' +
+      '<div class="mt-2 flex items-start gap-3"><div class="w-16 shrink-0 pt-1 text-xs font-bold text-down">주의 필요</div><div class="flex flex-wrap gap-1.5">' + (a.neg.length ? chips(byName(a.neg), 'neg') : '<span class="text-xs text-[#6B7280] pt-1">해당 없음</span>') + '</div></div>';
+  } else {
+    check = '<p class="text-sm text-[#6B7280]">' + (state.finished && latest ? '시뮬레이션이 끝났어요. 결산 결과를 확인해 보세요.' : '이 회차에는 애널리스트 전망이 없어요.') + '</p>';
+  }
+  if (a && a.herd) check += herdHintHtml(a.herd);
+  const checkLabel = a && !latest ? '당시 투자 체크' : '이번 분기 투자 체크';
+
+  el.innerHTML =
+    '<div class="' + anim + '">' +
+      '<div class="flex flex-wrap items-center justify-between gap-2 px-5 py-2.5 border-b border-[#D9DFE7]">' +
+        '<div class="flex items-center gap-2 text-xs font-semibold min-w-0">' + chip + '<span class="text-[#6B7280] tnum">' + esc(meta) + '</span></div>' +
+        '<div class="flex items-center gap-1.5">' +
+          navBtn('briefPrev', 'chevron-left', '이전 브리핑', v === 0, false) +
+          '<span class="tnum text-xs text-[#6B7280] px-1">' + (v + 1) + ' / ' + len + '</span>' +
+          navBtn('briefNext', 'chevron-right', '다음 브리핑', latest, true) +
+          (latest ? '' : '<button data-action="briefLatest" class="h-8 px-2.5 border border-[#F37321] rounded-sm text-xs font-bold text-[#F37321] hover:bg-[#F37321] hover:text-white">최신</button>') +
+        '</div>' +
+      '</div>' +
+      '<div class="grid grid-cols-1 lg:grid-cols-5">' +
+        '<section class="lg:col-span-3 p-5">' +
+          '<h2 class="text-lg font-extrabold text-[#111827] flex items-center gap-2"><i data-lucide="' + head.icon + '" class="w-5 h-5 ' + (head.flash ? 'text-[#F37321]' : 'text-ksnu-blue') + ' shrink-0"></i>' + esc(head.headline) + '</h2>' +
+          '<p class="mt-1.5 text-sm text-[#4B5563] leading-relaxed">' + marketSummaryHtml(o) + '</p>' +
+          '<div class="mt-3 flex flex-wrap gap-2">' + herdTag + badge(upLabel, m.best, 'up') + badge(dnLabel, m.worst, 'down') + '</div>' +
+        '</section>' +
+        '<section class="lg:col-span-2 p-5 border-t lg:border-t-0 lg:border-l border-[#D9DFE7]">' +
+          '<div class="mb-3 flex items-baseline gap-2"><span class="text-sm font-extrabold text-[#111827]">' + checkLabel + '</span><span class="text-xs text-[#6B7280]">애널리스트 전망 · 적중률 약 ' + Math.round(CONFIG.analyst.accuracy * 100) + '%</span></div>' +
+          check +
+        '</section>' +
+      '</div>' +
+      '<div class="px-5 py-2.5 border-t border-[#D9DFE7] text-[14px] text-[#4B5563]"><b class="' + tipColor + '">TIP</b> · ' + esc(tipText) + '</div>' +
+    '</div>';
+}
+
+function outlookBadge(o) {
+  if (o === 'pos') return '<span class="px-1.5 py-0.5 rounded-sm text-xs font-semibold border border-up/40 text-up">전망 긍정</span>';
+  if (o === 'neg') return '<span class="px-1.5 py-0.5 rounded-sm text-xs font-semibold border border-down/40 text-down">전망 부정</span>';
+  return '<span class="px-1.5 py-0.5 rounded-sm text-xs font-semibold border border-[#D9DFE7] text-[#4B5563]">전망 중립</span>';
+}
+
+function renderStockList() {
+  $('#stockList').innerHTML = STOCKS.map(s => {
+    const st = state.stocks[s.ticker], c = lastChange(s.ticker);
+    return '<div class="stock-card card p-4 ' + (s.ticker === state.selected ? 'selected' : '') + '" data-ticker="' + s.ticker + '">' +
+      '<div class="flex items-start justify-between gap-3">' +
+        '<div class="min-w-0">' +
+          '<div class="flex items-center gap-2 flex-wrap">' +
+            '<span class="px-1.5 py-0.5 rounded-sm border border-[#004B93]/40 text-ksnu-blue text-xs font-bold tracking-wide">' + s.ticker + '</span>' +
+            '<span class="text-xs text-[#6B7280]">' + esc(s.sector) + '</span>' +
+          '</div>' +
+          '<div class="mt-1 font-bold text-[16px] text-[#111827]">' + esc(s.name) + '</div>' +
+        '</div>' +
+        '<div class="text-right shrink-0">' +
+          '<div class="font-extrabold text-lg tnum">' + fmtWon(st.price) + '</div>' +
+          '<div class="text-sm font-semibold tnum ' + colorCls(c) + '">' + arrow(c) + ' ' + Math.abs(c).toFixed(2) + '%</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="mt-2.5 flex items-center justify-between gap-2">' +
+        (state.finished ? '<span class="text-xs text-[#6B7280]">시뮬레이션 종료</span>' : outlookBadge(state.outlook[s.ticker])) +
+        '<span class="text-xs ' + (st.qty ? 'text-[#111827] font-semibold' : 'text-[#B0B8C1]') + '">내 보유 ' + fmtNum(st.qty) + '주</span>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderDetailHead() {
+  const s = stockOf(state.selected), st = state.stocks[s.ticker], c = lastChange(s.ticker), v = VOL[s.vol];
+  const prev = st.history[st.history.length - 2].price;
+  $('#detailHead').innerHTML =
+    '<div class="flex flex-wrap items-start justify-between gap-3">' +
+      '<div>' +
+        '<div class="flex items-center gap-2 flex-wrap">' +
+          '<span class="px-1.5 py-0.5 rounded-sm border border-[#004B93]/40 text-ksnu-blue text-xs font-bold">' + s.ticker + '</span>' +
+          '<span class="px-1.5 py-0.5 rounded-sm text-xs font-semibold ' + v.cls + '">' + v.label + '</span>' +
+          '<span class="text-xs text-[#6B7280]">' + esc(s.sector) + '</span>' +
+        '</div>' +
+        '<h2 class="mt-1 text-xl font-extrabold">' + esc(s.name) + '</h2>' +
+        '<p class="text-xs text-[#4B5563] mt-0.5">' + esc(s.short) + '</p>' +
+      '</div>' +
+      '<div class="text-right">' +
+        '<div class="text-2xl font-extrabold tnum">' + fmtWon(st.price) + '</div>' +
+        '<div class="text-sm font-semibold tnum ' + colorCls(c) + '">' + arrow(c) + ' ' + fmtWonSigned(st.price - prev).replace(/^[+-]/, '') + ' (' + fmtPct(c) + ')</div>' +
+        (st.qty ? '<div class="text-xs text-[#4B5563] mt-0.5 tnum">내 평균 ' + fmtWon(st.avgCost) + ' · ' + fmtNum(st.qty) + '주</div>' : '') +
+      '</div>' +
+    '</div>';
+}
+
+function renderChart() {
+  const canvas = $('#priceChart');
+  if (typeof Chart === 'undefined') { $('#chartFallback').classList.remove('hidden'); $('#chartFallback').classList.add('flex'); return; }
+  const st = state.stocks[state.selected];
+  const labels = st.history.map(h => h.label);
+  const data = st.history.map(h => h.price);
+  const last = data.length - 1;
+  const datasets = [{
+    label: '종가', data, borderColor: '#004B93', borderWidth: 2, tension: 0.05, fill: true,
+    backgroundColor: 'rgba(0,75,147,0.05)',
+    pointBackgroundColor: ctx => ctx.dataIndex === last ? '#F37321' : '#fff',
+    pointBorderColor: ctx => ctx.dataIndex === last ? '#F37321' : '#004B93',
+    pointBorderWidth: 1.5, pointRadius: ctx => ctx.dataIndex === last ? 4.5 : 3, pointHoverRadius: 5
+  }];
+  if (st.qty > 0) datasets.push({
+    label: '내 평균 단가', data: labels.map(() => st.avgCost), borderColor: '#F37321', borderDash: [6, 5],
+    borderWidth: 1.5, pointRadius: 0, fill: false, tension: 0
+  });
+  if (!chart) {
+    chart = new Chart(canvas.getContext('2d'), {
+      type: 'line',
+      data: { labels, datasets },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        animation: { duration: 500 },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#111827', padding: 10, cornerRadius: 2, displayColors: false,
+            callbacks: { label: c => c.dataset.label + ': ' + fmtWon(c.parsed.y) }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#6B7280', font: { size: 13 } } },
+          y: { grid: { color: '#E8ECF1', drawBorder: false }, ticks: { color: '#6B7280', font: { size: 13 }, callback: v => '₩' + Number(v).toLocaleString('ko-KR') }, grace: '8%' }
+        }
+      }
+    });
+  } else {
+    chart.data.labels = labels;
+    chart.data.datasets = datasets;
+    chart.update();
+  }
+}
+
+function updateOrderBar() {
+  const st = state.stocks[state.selected];
+  const bm = buyMax();
+  const qty = Math.max(0, Math.floor(Number(state.qty)) || 0);
+  $('#orderTotal').textContent = fmtWon(qty * st.price);
+  $('#orderInfo').innerHTML = '매수 가능 <button class="font-semibold text-up hover:underline" data-action="setMaxBuy">' + fmtNum(bm) + '주</button>' +
+    ' · 매도 가능 <button class="font-semibold text-down hover:underline" data-action="setMaxSell">' + fmtNum(st.qty) + '주</button>' +
+    ' · 현재가 ' + fmtWon(st.price);
+  $('#btnBuy').disabled = state.finished;
+  $('#btnSell').disabled = state.finished;
+}
+
+function renderPortfolio() {
+  const rows = STOCKS.filter(s => state.stocks[s.ticker].qty > 0);
+  if (!rows.length) {
+    $('#portfolio').innerHTML = '<div class="py-8 text-center text-sm text-[#6B7280]"><i data-lucide="inbox" class="w-6 h-6 mx-auto mb-2 text-[#B0B8C1]"></i>아직 보유한 종목이 없어요. 브리핑을 읽고 첫 투자를 시작해 보세요!</div>';
+    $('#pfSummary').textContent = '';
+    return;
+  }
+  let sumVal = 0, sumCost = 0;
+  const body = rows.map(s => {
+    const st = state.stocks[s.ticker];
+    const val = st.qty * st.price, cost = st.qty * st.avgCost, pl = val - cost, pct = pl / cost * 100;
+    sumVal += val; sumCost += cost;
+    return '<tr class="border-t border-[#E8ECF1] hover:bg-[#F8FAFC] cursor-pointer" data-ticker="' + s.ticker + '">' +
+      '<td class="py-2.5 pr-3"><div class="font-semibold">' + esc(s.name) + '</div><div class="text-xs text-[#6B7280]">' + s.ticker + '</div></td>' +
+      '<td class="py-2.5 px-2 text-right tnum">' + fmtNum(st.qty) + '주</td>' +
+      '<td class="py-2.5 px-2 text-right tnum">' + fmtWon(st.avgCost) + '</td>' +
+      '<td class="py-2.5 px-2 text-right tnum">' + fmtWon(st.price) + '</td>' +
+      '<td class="py-2.5 px-2 text-right tnum font-semibold">' + fmtWon(val) + '</td>' +
+      '<td class="py-2.5 pl-2 text-right tnum font-semibold ' + colorCls(pl) + '">' + fmtWonSigned(pl) + '<div class="text-xs">' + fmtPct(pct) + '</div></td>' +
+    '</tr>';
+  }).join('');
+  const tp = sumVal - sumCost;
+  $('#portfolio').innerHTML =
+    '<table class="w-full text-sm min-w-[560px]"><thead><tr class="text-xs text-[#6B7280]">' +
+    '<th class="text-left font-medium pb-2">종목</th><th class="text-right font-medium pb-2 px-2">보유</th><th class="text-right font-medium pb-2 px-2">평균단가</th>' +
+    '<th class="text-right font-medium pb-2 px-2">현재가</th><th class="text-right font-medium pb-2 px-2">평가금액</th><th class="text-right font-medium pb-2 pl-2">평가손익</th></tr></thead>' +
+    '<tbody>' + body + '</tbody></table>';
+  $('#pfSummary').innerHTML = '평가손익 <b class="tnum ' + colorCls(tp) + '">' + fmtWonSigned(tp) + ' (' + fmtPct(tp / sumCost * 100) + ')</b>';
+}
+
+function renderReport() {
+  $('#reportGrid').innerHTML = STOCKS.map(s => {
+    const v = VOL[s.vol];
+    const bars = [1, 2, 3].map(i => '<span class="h-1.5 w-6 rounded-sm" style="background:' + (i <= v.level ? '#F37321' : '#D9DFE7') + '"></span>').join('');
+    return '<div class="card p-5 flex flex-col">' +
+      '<div class="flex items-center justify-between">' +
+        '<span class="px-1.5 py-0.5 rounded-sm border border-[#004B93]/40 text-ksnu-blue text-xs font-bold">' + s.ticker + '</span>' +
+        '<span class="px-2 py-0.5 rounded-sm text-xs font-semibold ' + v.cls + '">' + v.label + '</span>' +
+      '</div>' +
+      '<h3 class="mt-2 text-lg font-extrabold">' + esc(s.name) + '</h3>' +
+      '<div class="text-xs text-[#6B7280]">' + esc(s.sector) + ' · 기준가 ' + fmtWon(s.base) + '</div>' +
+      '<div class="mt-3 flex items-center gap-2 text-xs text-[#4B5563]"><span>변동성</span><div class="flex gap-1">' + bars + '</div><span class="ml-auto tnum">분기 ' + fmtRange(v) + '</span></div>' +
+      '<div class="mt-3"><div class="text-xs font-bold text-[#111827] mb-1">사업 모델</div><p class="text-sm text-[#4B5563] leading-relaxed">' + esc(s.biz) + '</p></div>' +
+      '<div class="mt-3"><div class="text-xs font-bold text-[#111827] mb-1">핵심 투자 포인트</div><ul class="space-y-1.5">' +
+        s.points.map(p => '<li class="flex gap-2 text-sm text-[#4B5563] leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-sm bg-ksnu-orange shrink-0"></span>' + esc(p) + '</li>').join('') +
+      '</ul></div>' +
+      '<div class="mt-auto pt-3"><div class="mt-3 border-t border-[#D9DFE7] pt-3 text-xs text-[#4B5563]"><b class="text-[#111827]">주요 리스크</b> · ' + esc(s.risk) + '</div></div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderHall() {
+  const list = Store.load().slice().sort((a, b) => b.asset - a.asset);
+  $('#hallNotice').innerHTML = Store.ok ? '' :
+    '<div class="mb-3 bg-white border border-[#D9DFE7] border-l-[3px] border-l-[#F37321] text-[#4B5563] text-xs px-3 py-2">이 브라우저에서는 기록을 영구 저장할 수 없어, 페이지를 닫으면 순위가 사라져요.</div>';
+  if (!list.length) {
+    $('#hallTable').innerHTML = '<div class="py-14 text-center text-sm text-[#6B7280]"><i data-lucide="trophy" class="w-8 h-8 mx-auto mb-2 text-[#D9DFE7]"></i>아직 등록된 기록이 없어요.<br>10라운드를 완주하고 첫 번째 황룡이 되어 보세요!</div>';
+    return;
+  }
+  const medal = ['#F5B301', '#9AA5B1', '#C77D3A'];
+  $('#hallTable').innerHTML =
+    '<table class="w-full text-sm min-w-[620px]"><thead><tr class="bg-[#F4F5F7] text-xs text-[#4B5563]">' +
+    '<th class="py-3 pl-5 text-left font-medium w-16">순위</th><th class="text-left font-medium">닉네임</th><th class="text-left font-medium">투자 등급</th>' +
+    '<th class="text-right font-medium">최종 자산</th><th class="text-right font-medium">수익률</th><th class="text-right font-medium pr-5">날짜</th></tr></thead><tbody>' +
+    list.map((e, i) => {
+      const g = CONFIG.grades.find(x => x.name === e.grade);
+      return '<tr class="border-t border-[#E8ECF1]">' +
+        '<td class="py-3 pl-5 font-bold tnum">' + (i < 3 ? '<span class="inline-flex w-6 h-6 rounded-sm items-center justify-center text-white text-xs" style="background:' + medal[i] + '">' + (i + 1) + '</span>' : (i + 1)) + '</td>' +
+        '<td class="font-semibold">' + esc(e.nick) + '</td>' +
+        '<td><span class="px-2 py-0.5 rounded-sm text-xs font-semibold" style="border:1px solid ' + (g ? g.color : '#4B5563') + '66;color:' + (g ? g.color : '#4B5563') + '">' + esc(e.grade) + '</span></td>' +
+        '<td class="text-right tnum font-semibold">' + fmtWon(e.asset) + '</td>' +
+        '<td class="text-right tnum font-semibold ' + colorCls(e.ret) + '">' + fmtPct(e.ret) + '</td>' +
+        '<td class="text-right pr-5 text-xs text-[#6B7280] tnum">' + esc(e.date) + '</td></tr>';
+    }).join('') + '</tbody></table>';
+}
+
+function renderAll(full = true) {
+  renderHeader();
+  renderTicker();
+  renderSummary();
+  renderBriefing();
+  renderStockList();
+  renderDetailHead();
+  renderChart();
+  $('#qtyInput').value = state.qty;
+  updateOrderBar();
+  renderPortfolio();
+  refreshIcons();
+}
+
+/* =====================================================================
+   MODALS
+   ===================================================================== */
+function openModal(html) {
+  const root = $('#modalRoot');
+  root.innerHTML = html;
+  root.classList.remove('hidden');
+  modalOpen = true;
+  refreshIcons();
+}
+function closeModal() {
+  const root = $('#modalRoot');
+  root.classList.add('hidden');
+  root.innerHTML = '';
+  modalOpen = false;
+}
+function confirmBox(title, message, okLabel, onOk) {
+  openModal(
+    '<div class="bg-white border border-[#D9DFE7] rounded-sm w-full max-w-sm p-6 fade-in">' +
+      '<h3 class="text-lg font-extrabold">' + esc(title) + '</h3>' +
+      '<p class="mt-2 text-sm text-[#4B5563] leading-relaxed">' + esc(message) + '</p>' +
+      '<div class="mt-5 grid grid-cols-2 gap-2">' +
+        '<button id="cfCancel" class="h-11 rounded-sm bg-[#F4F5F7] text-[#4B5563] font-semibold hover:bg-[#D9DFE7]">취소</button>' +
+        '<button id="cfOk" class="h-11 rounded-sm bg-ksnu-blue text-white font-semibold hover:brightness-110">' + esc(okLabel) + '</button>' +
+      '</div></div>');
+  $('#cfCancel').onclick = closeModal;
+  $('#cfOk').onclick = () => { closeModal(); onOk(); };
+}
+
+function showResult() {
+  const r = state.result;
+  if (!r) return;
+  const g = r.grade, st = r.style, cr = CONFIG.careers[st.key] || CONFIG.careers.balanced;
+  const holdLines = STOCKS.filter(x => state.stocks[x.ticker].qty > 0).map(x => esc(x.name) + ' ' + fmtNum(state.stocks[x.ticker].qty) + '주');
+  const sec = (n, t) => '<div class="flex items-baseline gap-2 mb-2"><span class="text-xs font-bold text-[#6B7280] tnum">' + n + '</span><h3 class="text-sm font-extrabold text-[#111827]">' + t + '</h3></div>';
+
+  openModal(
+    '<div class="bg-white border border-[#D9DFE7] rounded-sm w-full max-w-xl max-h-[92vh] overflow-y-auto scroll-thin fade-in">' +
+      '<div class="h-1" style="background:linear-gradient(90deg,#004B93,#F37321)"></div>' +
+      '<div class="p-6">' +
+        '<div class="flex items-start justify-between">' +
+          '<div><div class="text-xs font-semibold text-ksnu-orange">최종 결산 · ' + quarterLabel(0) + ' ~ ' + quarterLabel(CONFIG.totalRounds - 1) + '</div>' +
+          '<h2 class="text-xl font-extrabold mt-0.5">' + esc(CONFIG.league) + ' 결과</h2></div>' +
+          '<button data-modal="close" class="w-8 h-8 rounded-sm hover:bg-[#F4F5F7] flex items-center justify-center text-[#4B5563]" aria-label="닫기"><i data-lucide="x" class="w-4 h-4"></i></button>' +
+        '</div>' +
+
+        /* ① 최종 성적 요약 */
+        '<section class="mt-5">' + sec('01', '최종 성적 요약') +
+          '<div class="border-y border-[#D9DFE7] py-4 text-center">' +
+            '<div class="inline-flex items-center gap-1.5 text-xs font-semibold" style="color:' + g.color + '"><i data-lucide="crown" class="w-3.5 h-3.5"></i>나의 황룡 투자 등급</div>' +
+            '<div class="mt-1 text-2xl font-extrabold" style="color:' + g.color + '">' + esc(g.name) + '</div>' +
+            '<div class="mt-1 text-xs text-[#4B5563]">' + esc(g.msg) + '</div>' +
+          '</div>' +
+          '<div class="mt-3 grid grid-cols-2 gap-3">' +
+            '<div class="border-t border-[#111827] pt-3"><div class="text-xs text-[#4B5563]">최종 평가 자산</div><div class="mt-1 text-xl font-extrabold tnum">' + fmtWon(r.asset) + '</div><div class="text-xs text-[#6B7280] tnum">초기 ' + fmtWon(CONFIG.initialCash) + '</div></div>' +
+            '<div class="border-t border-[#111827] pt-3"><div class="text-xs text-[#4B5563]">최종 수익률</div><div class="mt-1 text-xl font-extrabold tnum ' + colorCls(r.ret) + '">' + arrow(r.ret) + ' ' + fmtPct(r.ret) + '</div><div class="text-xs tnum ' + colorCls(r.ret) + '">' + fmtWonSigned(r.asset - CONFIG.initialCash) + '</div></div>' +
+          '</div>' +
+          (holdLines.length ? '<div class="mt-2 text-xs text-[#6B7280]">종료 시점 보유 종목: ' + holdLines.join(' · ') + '</div>' : '') +
+        '</section>' +
+
+        /* ② 나의 투자 성향 분석 */
+        '<section class="mt-6">' + sec('02', '나의 투자 성향 분석') +
+          '<div class="border-l-[3px] border-[#004B93] pl-4 py-1">' +
+            '<div class="text-lg font-extrabold text-ksnu-blue">' + esc(st.type) + '</div>' +
+            '<p class="mt-1 text-sm text-[#111827] leading-relaxed">' + esc(st.desc) + '</p>' +
+            '<p class="mt-2 text-sm text-[#4B5563] leading-relaxed">' + esc(st.strength) + ' — 이런 강점은 경영학의 <b class="text-ksnu-blue">[' + esc(st.field) + ']</b> 분야에서 빛을 발해요.</p>' +
+          '</div>' +
+          '<div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-5 text-xs">' +
+            st.stats.map(x => '<div class="flex justify-between gap-3 border-b border-[#E8ECF1] py-1.5"><span class="text-[#4B5563]">' + x[0] + '</span><span class="font-semibold text-[#111827] tnum text-right">' + esc(x[1]) + '</span></div>').join('') +
+          '</div>' +
+          '<p class="mt-3 text-[14px] text-[#4B5563] leading-relaxed"><b class="text-ksnu-orange">Tip</b> · ' + esc(st.tip) + (st.herdNote ? ' ' + esc(st.herdNote) : '') + '</p>' +
+        '</section>' +
+
+        /* ③ 어울리는 추천 직무 */
+        '<section class="mt-6">' + sec('03', '어울리는 추천 직무') +
+          '<div class="flex flex-wrap gap-2">' +
+            cr.jobs.map(j => '<span class="inline-flex items-center h-8 px-3 rounded-sm border border-[#D9DFE7] bg-white text-sm font-bold text-[#111827]">' + esc(j) + '</span>').join('') +
+          '</div>' +
+          '<p class="mt-3 text-sm text-[#4B5563] leading-relaxed">' + esc(cr.why) + '</p>' +
+          '<p class="mt-2 text-xs text-[#6B7280]">' + esc(CONFIG.careerNote) + '</p>' +
+        '</section>' +
+
+        '<div class="mt-5 border border-[#D9DFE7] border-l-[3px] border-l-[#F37321] rounded-sm px-4 py-3 text-sm font-bold text-ksnu-orange leading-relaxed">' + esc(CONFIG.BOOTH_EVENT_MSG) + '</div>' +
+
+        /* ④ 랭킹 등록 + 버튼 */
+        '<section class="mt-6" id="registerBox"></section>' +
+        '<div class="mt-4 grid grid-cols-2 gap-2">' +
+          '<button data-modal="close" class="h-11 rounded-sm bg-[#F4F5F7] text-[#4B5563] font-semibold hover:bg-[#D9DFE7]">닫기</button>' +
+          '<button data-modal="newgame" class="h-11 rounded-sm bg-ksnu-blue text-white font-semibold hover:brightness-110 flex items-center justify-center gap-1.5"><i data-lucide="rotate-ccw" class="w-4 h-4"></i>다시 도전하기</button>' +
+        '</div>' +
+      '</div></div>');
+  renderRegisterBox();
+
+  play('finish');
+  if (r.ret > 0 && typeof confetti === 'function') {
+    const colors = ['#004B93', '#F37321', '#FFFFFF', '#6FA3D8'];
+    const fire = (o) => confetti(Object.assign({ colors, zIndex: 200, disableForReducedMotion: true }, o));
+    fire({ particleCount: 110, spread: 75, origin: { y: 0.6 } });
+    setTimeout(() => fire({ particleCount: 60, angle: 60, spread: 60, origin: { x: 0, y: 0.7 } }), 250);
+    setTimeout(() => fire({ particleCount: 60, angle: 120, spread: 60, origin: { x: 1, y: 0.7 } }), 400);
+  }
+}
+
+function renderRegisterBox() {
+  const box = $('#registerBox');
+  if (!box) return;
+  if (state.registered) {
+    box.innerHTML = '<div class="border-l-[3px] border-[#004B93] pl-3 py-2 text-sm text-[#111827] flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4"></i>명예의 전당에 등록되었어요! ' + (state.rank ? '현재 <b>' + state.rank + '위</b>' : '') + '<button data-modal="hall" class="ml-auto text-xs font-bold text-ksnu-blue hover:underline">명예의 전당 보기</button></div>';
+  } else {
+    box.innerHTML =
+      '<label class="text-sm font-bold">명예의 전당 등록</label>' +
+      '<div class="mt-1.5 flex gap-2">' +
+        '<input id="nickInput" maxlength="' + CONFIG.nickMaxLength + '" placeholder="닉네임 입력 (최대 ' + CONFIG.nickMaxLength + '자)" class="flex-1 h-11 px-3 rounded-sm border border-[#D9DFE7] outline-none focus:border-ksnu-blue text-sm">' +
+        '<button data-modal="register" class="h-11 px-4 rounded-sm bg-ksnu-orange text-white font-bold hover:brightness-110">등록</button>' +
+      '</div>';
+    const inp = $('#nickInput');
+    if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') registerRank(); });
+  }
+  refreshIcons();
+}
+
+function registerRank() {
+  if (state.registered || !state.result) return;
+  const inp = $('#nickInput');
+  const nick = (inp ? inp.value : '').trim().slice(0, CONFIG.nickMaxLength);
+  if (!nick) { toast('닉네임을 입력해 주세요.', 'error'); play('error'); return; }
+  const r = state.result;
+  let list = Store.load();
+  const entry = { nick, asset: Math.round(r.asset), ret: Number(r.ret.toFixed(2)), grade: r.grade.name, date: new Date().toLocaleDateString('ko-KR') };
+  list.push(entry);
+  list.sort((a, b) => b.asset - a.asset);
+  state.rank = list.indexOf(entry) + 1;
+  list = list.slice(0, CONFIG.maxRankEntries);
+  Store.save(list);
+  state.registered = true;
+  if (!Store.ok) toast('저장소를 사용할 수 없어 이번 접속 동안만 기록돼요.', 'info');
+  else toast('“' + nick + '”님이 명예의 전당에 등록되었어요!', 'success');
+  play('quarter');
+  renderRegisterBox();
+  renderHall();
+  refreshIcons();
+}
+
+/* =====================================================================
+   TABS & EVENTS
+   ===================================================================== */
+function switchTab(name) {
+  ['trade', 'report', 'hall'].forEach(t => $('#tab-' + t).classList.toggle('hidden', t !== name));
+  $$('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  if (name === 'trade' && chart) setTimeout(() => chart.resize(), 30);
+  if (name === 'hall') renderHall();
+  refreshIcons();
+}
+
+function selectStock(t) {
+  if (!t || t === state.selected) return;
+  state.selected = t;
+  renderStockList(); renderDetailHead(); renderChart(); updateOrderBar(); renderBriefing();
+  refreshIcons();
+}
+
+function resetGame() {
+  const wasMuted = muted;
+  newGame();
+  muted = wasMuted;
+  renderAll(true);
+  toast('새 게임을 시작했어요. 초기 자본 ' + fmtWon(CONFIG.initialCash) + '으로 도전해 보세요!', 'info');
+}
+
+function setQty(n) {
+  state.qty = clamp(Math.floor(n) || 1, 1, 9999999);
+  $('#qtyInput').value = state.qty;
+  updateOrderBar();
+}
+
+document.addEventListener('click', e => {
+  const tabBtn = e.target.closest('.tab-btn');
+  if (tabBtn) return switchTab(tabBtn.dataset.tab);
+
+  const modalBtn = e.target.closest('[data-modal]');
+  if (modalBtn) {
+    const m = modalBtn.dataset.modal;
+    if (m === 'close') closeModal();
+    else if (m === 'register') registerRank();
+    else if (m === 'hall') { closeModal(); switchTab('hall'); }
+    else if (m === 'newgame') { closeModal(); resetGame(); switchTab('trade'); }
+    return;
+  }
+  if (e.target === $('#modalRoot') && !$('#cfOk')) { closeModal(); return; }
+
+  const quick = e.target.closest('.quick-qty');
+  if (quick) {
+    const q = quick.dataset.q;
+    if (q === 'max') { const bm = buyMax(); setQty(bm > 0 ? bm : state.stocks[state.selected].qty || 1); }
+    else setQty(Number(q));
+    return;
+  }
+
+  const act = e.target.closest('[data-action]');
+  if (act) {
+    switch (act.dataset.action) {
+      case 'buy': trade('buy'); break;
+      case 'sell': trade('sell'); break;
+      case 'advance': advance(); break;
+      case 'reset':
+        confirmBox('게임을 초기화할까요?', '현재 진행 상황이 모두 사라지고 처음부터 다시 시작해요. (명예의 전당 기록은 유지돼요)', '초기화', resetGame);
+        break;
+      case 'clearRanking':
+        confirmBox('명예의 전당 기록을 지울까요?', '저장된 모든 랭킹 기록이 삭제되며 되돌릴 수 없어요.', '기록 삭제', () => { Store.clear(); renderHall(); refreshIcons(); toast('명예의 전당 기록을 초기화했어요.', 'info'); });
+        break;
+      case 'briefPrev': state.briefView = Math.max(0, state.briefView - 1); renderBriefing(); refreshIcons(); break;
+      case 'briefNext': state.briefView = Math.min(state.briefs.length - 1, state.briefView + 1); renderBriefing(); refreshIcons(); break;
+      case 'briefLatest': state.briefView = state.briefs.length - 1; renderBriefing(); refreshIcons(); break;
+      case 'setMaxBuy': setQty(Math.max(1, buyMax())); break;
+      case 'setMaxSell': setQty(Math.max(1, state.stocks[state.selected].qty)); break;
+    }
+    return;
+  }
+
+  const card = e.target.closest('[data-ticker]');
+  if (card) {
+    selectStock(card.dataset.ticker);
+    if (card.dataset.chip) {
+      const target = $('#detailHead');
+      if (target) target.closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      toast(stockOf(card.dataset.ticker).name + ' 종목을 선택했어요. 아래에서 수량을 정해 주문해 보세요.', 'info');
+    }
+  }
+});
+
+$('#qtyMinus').addEventListener('click', () => setQty(Number(state.qty) - 1));
+$('#qtyPlus').addEventListener('click', () => setQty(Number(state.qty) + 1));
+$('#qtyInput').addEventListener('input', e => {
+  const n = Math.floor(Number(e.target.value));
+  state.qty = n > 0 ? Math.min(n, 9999999) : 0;
+  updateOrderBar();
+});
+$('#qtyInput').addEventListener('change', () => setQty(state.qty || 1));
+$('#btnMute').addEventListener('click', () => {
+  muted = !muted;
+  renderHeader(); refreshIcons();
+  toast(muted ? '효과음을 껐어요.' : '효과음을 켰어요.', 'info');
+  if (!muted) play('buy');
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalOpen) closeModal(); });
+
+/* =====================================================================
+   INIT
+   ===================================================================== */
+newGame();
+renderReport();
+renderHall();
+renderAll(true);
+switchTab('trade');
+setTimeout(() => toast(CONFIG.league + '에 오신 것을 환영해요! 경제 브리핑을 읽고 투자해 보세요.', 'info'), 300);
+</script>
+</body>
+</html>
